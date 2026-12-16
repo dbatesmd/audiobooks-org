@@ -1,0 +1,56 @@
+---
+// Ways-to-listen rail: Free / Cheap / Unlimited stacked vertically.
+// Recurs on every page (right column on desktop, above the news on mobile).
+import platformsData from '../data/platforms.json';
+const planCount = platformsData.platforms.length;
+---
+<aside class="rail">
+  <h3>Ways to listen</h3>
+  <p class="sub">Pick one to start. Most listeners end up using two.</p>
+  <div class="way f">
+    <div class="price">$0</div>
+    <h4>FREE</h4>
+    <p><b>Get started, pay nothing.</b> Libby &amp; your library card, the Free Books page, free trials explained.</p>
+    <a href="/free-books/">Start free →</a>
+  </div>
+  <div class="way c">
+    <div class="price">$1–$6</div>
+    <h4>CHEAP</h4>
+    <p><b>Buy it cheap, keep it forever.</b> No waitlists, no subscription, listen tonight.</p>
+    <a href="/price-check/">See cheap deals →</a>
+  </div>
+  <div class="way u">
+    <div class="price">{planCount} plans</div>
+    <h4>UNLIMITED</h4>
+    <p><b>Listen all you want.</b> All-you-can-listen catalogues, credit memberships, and hours-based plans like Spotify Premium (15 hrs/month included) — compared, with current deals.</p>
+    <a href="/unlimited/">Compare plans →</a>
+  </div>
+  <div class="start">
+    <h4>Start Here guide</h4>
+    <p>Brand new? Apps, headphones, speed listening, and your first five listens — in order.</p>
+    <p style="margin-top:8px"><a href="/free-books/" style="font-weight:800;font-size:13px;color:#1d4ed8;text-decoration:none">Browse the free sources →</a></p>
+  </div>
+</aside>
+
+<style>
+  .rail{padding:24px 22px;background:#fbf8ef;position:sticky;top:0}
+  .rail h3{font-family:Georgia,serif;color:#1b2a4a;margin:0 0 4px;font-size:21px}
+  .rail p.sub{font-size:13px;color:#66707c;margin:0 0 14px;line-height:1.45}
+  .way{border-radius:14px;padding:16px;margin-bottom:12px;border:1.5px solid;position:relative}
+  .way h4{margin:4px 0 6px;font-size:18px}
+  .way p{font-size:13px;line-height:1.5;color:#44505c;margin:0 0 10px}
+  .way a{font-weight:800;font-size:13px;text-decoration:none}
+  /* Whole card is clickable: the CTA link stretches over the card. */
+  .way a::after{content:'';position:absolute;inset:0;border-radius:14px}
+  .way:hover{filter:brightness(.985)}
+  .price{font-family:Georgia,serif;font-size:24px}
+  .f{background:#eaf4ff;border-color:#b9d6fb}.f h4{color:#1d4ed8}.f a{color:#1d4ed8}
+  .c{background:#fff3df;border-color:#f0d39a}.c h4{color:#975a06}.c a{color:#975a06}
+  .u{background:#e9f5ec;border-color:#b7dfc0}.u h4{color:#166534}.u a{color:#166534}
+  .start{border:1px solid #e7e2d4;background:#fff;border-radius:14px;padding:16px;position:relative}
+  .start h4{font-family:Georgia,serif;color:#1b2a4a;margin:0 0 6px}
+  .start p{font-size:13px;color:#55606b;line-height:1.5;margin:0}
+  .start a::after{content:'';position:absolute;inset:0;border-radius:14px}
+  .start:hover{filter:brightness(.985)}
+  @media(max-width:900px){.rail{position:static}}
+</style>
