@@ -1,0 +1,110 @@
+{
+  "note": "The seven paid platforms from the live site's /paid-platforms.html (extracted 2026-10-26). Price, catalog and pitch are the live site's own published claims, undated on that page — they are labelled as such wherever rendered and are to be re-verified against the platforms before launch. Spotify is NOT one of the live seven: it is added here as the eighth entry because our design covers it as the hours-based plan type, and its entry uses OUR verified facts (spotify.com, checked 2026-10-22), not the live free-sources page's incorrect claim that the 15 included hours are a free-tier benefit. The live homepage claim of '500,000+ titles indexed' is deliberately not carried anywhere in this data.",
+  "platforms": [
+    {
+      "catalog": "750,000+ titles",
+      "cta": "Try free 30 days",
+      "figures_note": "Platform figures checked October 2026",
+      "link_domain": "audible.com",
+      "model": "credit membership",
+      "name": "Audible",
+      "pitch": "The world's largest audiobook catalog. Members get 1 credit per month to spend on any title, plus access to Audible Plus — a rotating library of thousands of included titles. You keep every book you buy, even if you cancel.",
+      "price": "$14.95/mo after a 30-day free trial",
+      "slug": "audible",
+      "source_internal": "live paid-platforms page, 2026-10-26 (platform figures as published there, undated)",
+      "tag": "30-day free trial"
+    },
+    {
+      "catalog": "1.5M+ titles (audiobooks + ebooks)",
+      "cta": "See Everand plans",
+      "figures_note": "Platform figures checked November 2026",
+      "link_domain": "everand.com",
+      "model": "unlocks — Standard 1/mo, Plus ($16.99) 3/mo, Deluxe ($28.99) 5/mo, spent on premium titles, on top of a select always-available catalogue",
+      "name": "Everand (formerly Scribd)",
+      "pitch": "Scribd's audiobook and ebook service, renamed Everand in 2023 — and no longer all-you-can-listen: Everand dropped the unlimited model in late 2024. Plans now run on monthly unlocks spent on premium titles — Standard includes 1 unlock a month, Plus 3, Deluxe 5 — on top of a select always-available catalogue. Ebooks and audiobooks sit in one plan; Scribd the company now runs documents separately, and an Everand subscription does not include Scribd documents.",
+      "price": "from $11.99/mo",
+      "slug": "everand",
+      "source_internal": "CORRECTED 2026-11-20: Scribd's own Help Center, 'Everand plans: Standard, Plus, and Deluxe' (support.scribd.com) — Standard $11.99/mo 1 unlock, Plus $16.99/mo 3 unlocks, Deluxe $28.99/mo 5 unlocks, 1.5M+ audiobooks and ebooks. Replaces the stale live paid-platforms Scribd row.",
+      "tag": "Unlock plans"
+    },
+    {
+      "catalog": "400,000+ titles",
+      "cta": "Browse Libro.fm",
+      "figures_note": "Platform figures checked October 2026",
+      "link_domain": "libro.fm",
+      "model": "credit membership",
+      "name": "Libro.fm",
+      "pitch": "A catalogue of 400,000+ titles that overlaps Audible's — though Audible exclusives aren't included — and every purchase directly supports your chosen independent bookshop: your $14.99/mo credit goes to a local store instead of Amazon.",
+      "price": "$14.99/mo",
+      "slug": "librofm",
+      "source_internal": "live paid-platforms page, 2026-10-26 (platform figures as published there, undated)",
+      "tag": "Supports indie stores"
+    },
+    {
+      "catalog": "500,000+ titles",
+      "cta": "Try Storytel",
+      "figures_note": "Platform figures checked October 2026",
+      "link_domain": "storytel.com",
+      "model": "all-you-can-listen",
+      "name": "Storytel",
+      "pitch": "Europe's leading audiobook platform, now available in the US and globally. Unlimited streaming with a strong international catalog and exclusive Storytel Originals — particularly good for non-English titles and Scandinavian literature.",
+      "price": "$14.99/mo after a 14-day free trial",
+      "slug": "storytel",
+      "source_internal": "live paid-platforms page, 2026-10-26 (platform figures as published there, undated)",
+      "tag": "14-day free trial"
+    },
+    {
+      "catalog": "100,000+ titles",
+      "cta": "Try Downpour",
+      "figures_note": "Platform figures checked October 2026",
+      "link_domain": "downpour.com",
+      "model": "credit membership (club)",
+      "name": "Downpour",
+      "pitch": "Own-your-audio platform from Blackstone Publishing. DRM-free MP3 downloads play on any device, forever. Club membership gives a monthly credit plus 30% off à-la-carte purchases — an Audible alternative for ownership purists.",
+      "price": "$12.99/mo (club)",
+      "slug": "downpour",
+      "source_internal": "live paid-platforms page, 2026-10-26 (platform figures as published there, undated). Note: Downpour has no affiliate program — editorial listing only.",
+      "tag": "DRM-free downloads"
+    },
+    {
+      "catalog": "Large catalog",
+      "cta": "Browse Google Play",
+      "figures_note": "Platform figures checked October 2026",
+      "link_domain": "play.google.com",
+      "model": "pay-per-title",
+      "name": "Google Play Books",
+      "pitch": "No subscription required — buy individual audiobooks à la carte and they're yours forever, synced across all your Google-connected devices. Good for casual listeners who don't want a monthly commitment; frequent sales on popular titles.",
+      "price": "Pay-per-title (no subscription)",
+      "slug": "google-play-books",
+      "source_internal": "live paid-platforms page, 2026-10-26 (platform figures as published there, undated)",
+      "tag": "No subscription needed"
+    },
+    {
+      "catalog": null,
+      "cta": "Browse Apple Books",
+      "figures_note": "Platform figures checked October 2026",
+      "link_domain": "books.apple.com",
+      "model": "pay-per-title",
+      "name": "Apple Books",
+      "pitch": "Apple's built-in bookstore for iPhone and iPad users. Buy and own individual titles — no subscription needed — seamlessly integrated with iOS and macOS, with a strong catalog of bestsellers, frequent deals and curated staff picks.",
+      "price": "Pay-per-title (no subscription)",
+      "slug": "apple-books",
+      "source_internal": "live paid-platforms page, 2026-10-26 (the live page shows no catalog figure for Apple Books, so catalog is null rather than guessed)",
+      "tag": "Apple devices only"
+    },
+    {
+      "catalog": "700,000+ titles (Premium subscriber catalogue, US)",
+      "cta": "See the hours math",
+      "figures_note": "Figures checked Oct 22, 2026",
+      "link_domain": "spotify.com",
+      "model": "hours-based",
+      "name": "Spotify",
+      "pitch": "A third kind of plan: listening measured in hours, not credits. Included hours come with Premium (or the audiobooks-only Audiobooks Access plan); unused hours expire at month end and do not carry over, top-ups add 10 hours, and individual titles can also be bought à la carte via the Web Player. Market note: in Spotify's newest markets Premium includes 12 hrs/month from a 350k+ catalogue — hours are not the same everywhere.",
+      "price": "Premium includes 15 hrs/month of audiobook listening; Audiobooks Access $9.99/mo (same 15 hrs, music stays on the free tier)",
+      "slug": "spotify",
+      "source_internal": "OUR verified facts — spotify.com, checked 2026-10-22 (build plan). This entry CORRECTS the live free-sources page claim that the 15 hours are a free-tier benefit: the free tier is not an included-hours route. Spotify has no verified first-party affiliate route — editorial listing, $0 assumed.",
+      "tag": "15 hrs/month included with Premium"
+    }
+  ],
+  "source_page": "https://audiobooks.org/paid-platforms.html"
+}
