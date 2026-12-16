@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+import data from '../data/books.json';
+import chartsData from '../data/charts.json';
+
+const books = data.books;
+const searchEntries = books.flatMap((b) => [{ label: b.title, slug: b.slug }, ...((b.search_aliases || []).map((a) => ({ label: a, slug: b.slug })))]);
+const chartHeads = chartsData.charts.map((c) => ({
+  name: c.name,
+  top: c.entries[0],
+  free: c.free,
+  ai: c.ai_narrated,
+  updated: c.updated,
+}));
+const newest = books.filter((b) => ['tier1', 'tier1-release-day'].includes(b.tier));
+const fmtLen = (h) => {
+  if (h == null) return 'Pending';
+  const total = Math.round(h * 60);
+  const H = Math.floor(total / 60);
+  const M = total % 60;
+  if (H === 0) return `${M} min${M === 1 ? '' : 's'}`;
+  const hrs = `${H} hr${H === 1 ? '' : 's'}`;
+  return M === 0 ? hrs : `${hrs} ${M} min${M === 1 ? '' : 's'}`;
+};
+const narrLabel = (b) =>
+  b.narration_type === 'human' ? '🎙 Narrated by: Human' :
+  b.narration_type === 'ai' ? '🤖 Narrated by: AI virtual voice' : 'Narration: pending';
+const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a', '#617a2b', '#4a4a4a'];
+---
+<BaseLayout title="Audiobooks.org — free, cheap or unlimited, honestly compared" description="The newest audiobooks, honest comparisons of free, cheap and unlimited ways to listen, and a price-check for the book you want — every price checked and dated.">
+  <div class="hero">
+    <div class="kicker">New to audiobooks? Start here.</div>
+    <h1>Start listening in 10 minutes — free, cheap, or unlimited.</h1>
+    <p>Three honest ways to listen, the newest audiobooks as they land, and the price of the book you want — checked in every way you could get it.</p>
+  </div>
+
+  <div class="main">
+    <div class="news">
+
+      <section class="block">
+        <div class="blockhead"><h3>Newest audiobooks</h3><a href="/price-check/">All price-checks →</a></div>
+        <div class="releases">
+          {newest.map((b, i) => (
+            <article class="rel" data-narration={b.narration_type === 'unknown' ? 'human ai' : b.narration_type}>
+              <div class="cover" style={`background:${covers[i % covers.length]}`}>{b.title}</div>
+              <div class="body">
+                <div class="sample">{b.release_date ? `Out ${b.release_date} · ` : ''}{narrLabel(b)}</div>
+                <h5><a href={`/price-check/${b.slug}/`}>{b.title}</a></h5>
+                <p>{b.author}{b.narrator ? ` · Narrated by ${b.narrator}` : ''}<br />{b.length_hours != null && <>{fmtLen(b.length_hours)}<br /></>}
+                {b.free_route && b.free_route !== 'none' ? 'Free route verified — see price-check →' : 'Price-check →'}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p id="narr-empty" style="display:none;font-size:13.5px;color:#55606b">No listed titles match that narration filter yet — switch back to Both to see everything.</p>
+      </section>
+
+      <section class="block">
+        <div class="blockhead"><h3>Bestseller charts</h3><a href="/bestsellers.html">Live charts →</a></div>
+        {chartHeads.map((c) => (
+          <div class="headline" data-narration={c.ai ? 'ai' : 'human ai'}>
+            <div class="date">{c.name} · chart dated {c.updated} (snapshot)</div>
+            <h5><a href="/bestsellers/">#1: {c.top.title}</a></h5>
+            <p>{c.top.author}{c.free ? ' · Free chart' : ''}{c.ai ? ' · AI-narrated classics' : ''} — full Top 10 on the charts page.</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="block" id="price-check">
+        <div class="blockhead"><h3>Price-check a book</h3><a href="/price-check/">How we compare →</a></div>
+        <p style="font-size:13.5px;color:#55606b;margin:0 0 10px;line-height:1.5">The same title, every way to get it, one table — free library routes first, then the cheapest way to own it, then the plans. Type a title:</p>
+        <form id="pc-search" style="display:flex;gap:8px;margin-bottom:14px">
+          <input id="pc-q" list="pc-list" placeholder="e.g. A Court of Splintered Harmony" autocomplete="off"
+                 style="flex:1;padding:10px 12px;font-size:14px;border:1.5px solid #d9d2bd;border-radius:8px" />
+          <datalist id="pc-list">
+            {searchEntries.map((e) => <option value={e.label} data-slug={e.slug}></option>)}
+          </datalist>
+          <button type="submit" style="padding:10px 18px;font-weight:800;border:0;border-radius:8px;background:#1b2a4a;color:#fff;cursor:pointer">Check prices</button>
+        </form>
+        <p id="pc-miss" style="display:none;font-size:13.5px;color:#7a2b12;line-height:1.5;background:#fff3df;border:1px solid #f0d39a;border-radius:10px;padding:10px 12px"></p>
+        <script is:inline>
+          // Build-time search over checked books only. A miss is a work order,
+          // never a dead end: it is logged to api.audiobooks.org (see
+          // api/README.md) and added to the checking queue.
+          (function () {
+            var form = document.getElementById('pc-search');
+            var input = document.getElementById('pc-q');
+            var miss = document.getElementById('pc-miss');
+            var opts = {};
+            document.querySelectorAll('#pc-list option').forEach(function (o) {
+              opts[o.value.toLowerCase()] = o.getAttribute('data-slug');
+            });
+            function normalise(s) {
+              return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(audiobook|audio book)\b/g, '').replace(/\s+/g, ' ').trim();
+            }
+            // Fire-and-forget demand logging (anonymous, aggregate only).
+            // EVERY search is logged — hits (matched = slug) as well as
+            // misses (matched = null) — from every search box on the site.
+            function logQuery(raw, matched) {
+              try {
+                fetch('https://api.audiobooks.org/log-query', {
+                  method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+                  body: JSON.stringify({ q: raw, normalised: normalise(raw), matched: matched, page: location.pathname, narration: (function(){try{return localStorage.getItem('ab-narration')||'both'}catch(e){return 'both'}})() })
+                }).catch(function () {});
+              } catch (e) {}
+            }
+            form.addEventListener('submit', function (ev) {
+              ev.preventDefault();
+              var raw = input.value || '';
+              if (!raw.trim()) return;
+              var slug = opts[raw.toLowerCase()];
+              if (!slug) {
+                var n = normalise(raw);
+                Object.keys(opts).forEach(function (k) { if (normalise(k) === n) slug = opts[k]; });
+              }
+              if (!slug) {
+                // Containment: a catalogue title (or alias) whose words all
+                // appear in the query matches — longest wins. Shortened
+                // queries match only when exactly one book qualifies.
+                var qToks = n.split(' ').filter(Boolean);
+                var best = null, bestLen = -1, rev = {};
+                Object.keys(opts).forEach(function (k) {
+                  var kn = normalise(k);
+                  var kToks = kn.split(' ').filter(Boolean);
+                  if (kToks.length > 1 && kToks.every(function (t) { return qToks.indexOf(t) !== -1; }) && kn.length > bestLen) { bestLen = kn.length; best = opts[k]; }
+                  if (qToks.length > 1 && qToks.every(function (t) { return kToks.indexOf(t) !== -1; })) rev[opts[k]] = true;
+                });
+                if (best) slug = best;
+                else { var rs = Object.keys(rev); if (rs.length === 1) slug = rs[0]; }
+              }
+              if (slug) { logQuery(raw, slug); window.location.href = '/price-check/' + slug + '/'; return; }
+              miss.style.display = '';
+              miss.innerHTML = 'We haven\u2019t checked <b></b> yet — it\u2019s now in our checking queue (most titles are checked within 1\u20132 days). Meanwhile, find it now: ' +
+                ['Libby', 'Audible', 'Chirp', 'Libro.fm'].map(function (s) { return '<a href="#" rel="nofollow">' + s + '</a>'; }).join(' · ');
+              miss.querySelector('b').textContent = raw;
+              logQuery(raw, null);
+            });
+          })();
+        </script>
+        <table>
+          <tr><th>Way to get it</th><th>Cost</th><th>Wait / Keep?</th></tr>
+          <tr class="best"><td><b>Libby / library</b></td><td>Free</td><td>Hold queue · borrow, don't keep</td></tr>
+          <tr><td><b>Chirp deal</b> (when on offer)</td><td>Deal price, dated</td><td>No wait · yours to keep</td></tr>
+          <tr><td><b>Audible</b></td><td>1 credit / check price</td><td>No wait · yours to keep</td></tr>
+          <tr><td><b>Libro.fm</b></td><td>Credit / cash, dated</td><td>No wait · yours, supports a bookstore</td></tr>
+          <tr><td><b>Spotify Premium</b></td><td>Included hours (15 hrs/mo) if in the catalogue</td><td>Stream while subscribed · hours expire monthly</td></tr>
+          <tr><td><b>In an Unlimited catalogue?</b></td><td>Included / not included</td><td>Stream while subscribed</td></tr>
+        </table>
+        <p style="font-size:13px;color:#55606b;line-height:1.5;margin:10px 0 0"><b>Our one-line verdict under every table:</b> “Wait for free if you're patient — buy the deal if you want it this week.”</p>
+      </section>
+
+      <section class="block" id="ai">
+        <div class="blockhead"><h3>AI in audiobooks</h3><a href="/ai-audiobooks/">All AI coverage →</a></div>
+        <div class="releases">
+          <div class="rel"><div class="body"><div class="sample">Explainer</div><h5><a href="/ai-audiobooks/#explained" style="color:inherit;text-decoration:none">AI narration, explained plainly</a></h5><p>Virtual voices, digital narration, and text-to-speech — what each one is, and how they actually sound.</p></div></div>
+          <div class="rel"><div class="body"><div class="sample">Reader's guide</div><h5><a href="/ai-audiobooks/" style="color:inherit;text-decoration:none">How to tell if a book is AI-narrated</a></h5><p>Labels, credits and clues on Audible, Apple Books, Google Play and Libro.fm — and where disclosure is still missing.</p></div></div>
+          <div class="rel"><div class="body"><div class="sample">The other side</div><h5><a href="/ai-audiobooks/" style="color:inherit;text-decoration:none">When AI is a genuine plus</a></h5><p>Accessibility for readers who need it, out-of-print books brought back, and indie authors who could never afford a studio narrator.</p></div></div>
+        </div>
+        <p style="font-size:13.5px;color:#55606b;line-height:1.5;margin:12px 0 0"><b>Our stance:</b> we don't love or hate AI narration — we label it, listen to it, and tell you honestly when it's good, when it's flat, and when a human narrator is worth paying for. Audible's new in-experience AI (Character Guide, Interactive Stories, Visual Explorer — rolling out in beta this fall) is covered here too; it is not narration, and the narration filter above stays strictly about who narrates.</p>
+        <p style="font-size:13.5px;margin:10px 0 0"><a href="/ai-audiobooks/" style="font-weight:800;color:#a96f0d;text-decoration:none">Browse the AI-narrated catalogue — free classics and paid titles, every voice engine labelled →</a></p>
+      </section>
+
+      <section class="block">
+        <div class="blockhead"><h3>Audiobook industry news</h3><a href="/industry-news/">All industry news →</a></div>
+        <div class="headline">
+          <div class="date">Mon Oct 26, 2026</div>
+          <h5>750+ stores count down to midnight for a print book — here's how to be listening at the same minute, free</h5>
+          <p>More than 500 Barnes &amp; Noble stores and ~250 Target countdowns mark the ACOTAR 6 print launch Monday night. The audiobook lands at the same 12:01am Tuesday moment — and the standard edition is free day-one on Hoopla, no waitlist. (Sources: Barnes &amp; Noble Inc press release, Oct 19; AFP, Oct 23–24.)</p>
+        </div>
+        <div class="headline">
+          <div class="date">Oct 7, 2026</div>
+          <h5>Spotify takes audiobooks from 22 to 180+ markets</h5>
+          <p>Spotify's global expansion makes it a real third kind of plan: hours-based. US Premium includes 15 hrs/month from a 700k+ catalogue; the new markets get 12 hrs/month and 350k+ titles, with Audiobooks+ the main route in much of Africa, Asia and Argentina. Our plan comparisons carry the market note — hours are not the same everywhere.</p>
+        </div>
+        <div class="headline">
+          <div class="date">Oct 1, 2026</div>
+          <h5>Audible adds AI inside the listening experience</h5>
+          <p>Character Guide (live in limited beta on Dracula and 1984), Interactive Stories (rolling out this fall), and Visual Explorer (coming soon, debuting on The Cultural Tutor). Exoplanet adds Character Guide on Nov 5. None of this changes who narrates — our Human/Both/AI filter is unaffected.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <BucketsRail />
+  </div>
+</BaseLayout>
