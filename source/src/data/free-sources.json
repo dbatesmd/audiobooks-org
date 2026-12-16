@@ -1,0 +1,100 @@
+{
+  "groups": [
+    {
+      "id": "no-account",
+      "name": "No account needed",
+      "note": null,
+      "sources": [
+        {
+          "description": "Volunteer-recorded public domain audiobooks. Every title is in the public domain and read by real volunteers from around the world. No account, no DRM, no fees — ever. Download MP3s directly or stream in-browser.",
+          "detail": "17,000+ free audiobooks · Public domain",
+          "link_domain": "librivox.org",
+          "name": "LibriVox"
+        },
+        {
+          "description": "Classic literature in audio form — many read by human volunteers, some generated with permission. Free to download and keep forever, no DRM. The same beloved source as the ebook collection, now with audio.",
+          "detail": "6,000+ audio titles · No DRM downloads",
+          "link_domain": "gutenberg.org",
+          "name": "Project Gutenberg Audio"
+        },
+        {
+          "description": "A clean, well-organized directory of free public domain audiobooks sourced from LibriVox and other archives. Easy to browse by genre, author, or top-rated picks. Podcast-feed integration lets you follow books in any podcast app.",
+          "detail": "7,000+ titles · Podcast-feed compatible",
+          "link_domain": "loyalbooks.com",
+          "name": "Loyal Books"
+        },
+        {
+          "description": "A curated collection of the best free audiobooks from around the web — including celebrity-narrated titles, BBC recordings, and rare public domain gems. Not a hosting site, but an exceptional discovery hub linking to the best free content.",
+          "detail": "1,000+ curated links · Celebrity narrators included",
+          "link_domain": "openculture.com",
+          "name": "Open Culture"
+        }
+      ],
+      "subtitle": "Open and listen instantly — zero sign-up required"
+    },
+    {
+      "id": "library-card",
+      "name": "Free with a library card",
+      "note": null,
+      "reach_note": "Reach below is each service's own published count of partner libraries (checked Oct 2026). Definitions differ — Libby's figure includes schools — so read it as a sense of scale: the odds your own library offers it.",
+      "sources": [
+        {
+          "description": "The gold standard of library audiobooks. Sign in with your library card and borrow from a catalog of millions of titles — including recent bestsellers. Loans are typically 14–21 days. Works on iOS, Android, Kindle, and desktop; OverDrive powers the backend for libraries worldwide.",
+          "detail": "Millions of titles via your local library · Bestsellers included",
+          "link_domain": "libbyapp.com",
+          "name": "Libby / OverDrive",
+          "reach": "92,000+ libraries & schools in 115 countries"
+        },
+        {
+          "description": "Instant, wait-free borrowing via your library card — no holds queue. While Libby titles sometimes have waiting lists, Hoopla has no waitlists — titles are ready to borrow straight away, as long as you're within your library's monthly borrow limit. Includes audiobooks, ebooks, comics, movies, and music. Monthly borrow limit varies by library (typically 8–15 titles).",
+          "detail": "Thousands of titles · No waitlists · Instant access",
+          "link_domain": "hoopladigital.com",
+          "name": "Hoopla Digital",
+          "reach": "8,000+ public libraries (US, Canada, Australia)"
+        },
+        {
+          "description": "Primarily a video streaming service via libraries, but Kanopy also offers audiobooks through select library partnerships. Best known for indie films and documentaries — check if your library participates, as coverage varies by system.",
+          "detail": "Select libraries · Audiobooks + video streaming",
+          "link_domain": "kanopy.com",
+          "name": "Kanopy",
+          "reach": "4,000+ libraries & universities"
+        },
+        {
+          "description": "A growing library borrowing platform similar to Libby. Many library systems use cloudLibrary as an alternative or supplement to OverDrive. Clean app, solid catalog — worth checking if your library participates, and it often has shorter wait times for popular titles.",
+          "detail": "Thousands of titles · Growing library network",
+          "link_domain": "yourcloudlibrary.com",
+          "name": "cloudLibrary",
+          "reach": "~500 libraries in 20 countries"
+        }
+      ],
+      "subtitle": "Your public library card unlocks thousands of audiobooks for free"
+    },
+    {
+      "id": "podcast-serialized",
+      "name": "Podcast-style & serialized",
+      "note": null,
+      "sources": [
+        {
+          "description": "Indie audiobooks released as free podcast feeds — subscribe in any podcast app and listen chapter by chapter, as the episodes drop or all at once. Formerly Podiobooks; authors set the price, and much of the catalogue is free or pay-what-you-want.",
+          "detail": "Indie titles · Free podcast feeds · Pay-what-you-want",
+          "link_domain": "scribl.com",
+          "name": "Scribl (formerly Podiobooks)"
+        },
+        {
+          "description": "The Internet Archive's own audiobook and poetry collection — a deep archive of recordings to stream or download with no account and no fees. Home to volunteer readings and the Project Gutenberg Open Audiobook Collection's AI-narrated classics.",
+          "detail": "100,000+ recordings · No account needed",
+          "link_domain": "archive.org/details/audio_bookspoetry",
+          "name": "Internet Archive — Audio Books & Poetry"
+        }
+      ],
+      "subtitle": "Full books distributed as free podcast feeds"
+    }
+  ],
+  "note": "Ported 2026-10-26 from the live /free-sources.html. The live page header claims '12+ sources'; the two listing groups (no-account, library-card) were ported from text extraction with one entry dropped (see below), and the third group (Podcast-style & serialized) was filled 2026-10-26 from a browser extraction of the fully rendered live page — Scribl and Internet Archive — Audio Books & Poetry (raw extraction: ~/workspace/domain-dev/audiobooks-ai-catalogue-extraction-2026-10-26.md). The dropped ninth listing was the live page's Spotify free-tier entry: its claim that Spotify's free plan includes 15 hrs/month is wrong (the 15 included hours belong to Premium / Audiobooks Access; verified spotify.com, checked 2026-10-22) and Spotify is covered with corrected facts in platforms.json. No counts beyond what the live page itself prints per source are used. The live page states there are no affiliate links on it.",
+  "pro_tip": "The fastest path to free bestsellers is your library card + Libby. Most public library cards are free to sign up for — check your local library's website. If your library doesn't participate in Libby, try Hoopla as a no-waitlist alternative.",
+  "source_page": "https://audiobooks.org/free-sources.html",
+  "submission_cta": {
+    "cadence": "Reviewed every Monday · Approved links go live same week",
+    "text": "Know a free source we're missing? Submit it — we review all submissions every Monday and add approved sources the same week."
+  }
+}
