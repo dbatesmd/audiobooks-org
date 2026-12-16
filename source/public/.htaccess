@@ -7,3 +7,6 @@ Redirect 301 /bestsellers/ /bestsellers.html
 Redirect 301 /paid-platforms.html /unlimited/
 Redirect 301 /free-sources.html /free-books/
 Redirect 301 /ai-audiobooks.html /ai-audiobooks/
+
+# Never serve the build source, scripts or repo internals (added 2026-12-15)
+RedirectMatch 404 ^/(source|scripts|\.github|\.git)(/.*)?$

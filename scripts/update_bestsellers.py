@@ -15,6 +15,7 @@ GitHub Action: NYT_API_KEY is stored as a repo secret
 """
 
 import os
+import json
 import re
 import datetime
 import requests
@@ -700,6 +701,46 @@ def build_html(data):
 </html>"""
 
 
+
+# ── Homepage chart heads (source/src/data/charts.json) ──────────────
+CHARTS_JSON = Path(__file__).parent.parent / "source" / "src" / "data" / "charts.json"
+
+def update_charts_json(data):
+    """Refresh the chart data the Astro homepage renders from.
+    A chart whose fetch came back empty keeps its previous entries AND
+    its previous date, so the homepage never presents stale data as new."""
+    if not CHARTS_JSON.exists():
+        print("  (no source/ charts.json found; homepage charts not updated)")
+        return
+    doc = json.loads(CHARTS_JSON.read_text(encoding="utf-8"))
+    iso = datetime.date.today().isoformat()
+    key_for = {"nyt-fiction": "nyt_fiction", "nyt-nonfiction": "nyt_nonfiction",
+               "audible-popvortex": "popvortex", "librivox": "librivox",
+               "gutenberg-ai": "gutenberg_ai"}
+    fresh = 0
+    for chart in doc.get("charts", []):
+        rows = data.get(key_for.get(chart.get("id"), ""), []) or []
+        if not rows:
+            continue
+        entries = []
+        for i, b in enumerate(rows[:10]):
+            entries.append({
+                "rank": b.get("rank", i + 1),
+                "title": b.get("title", ""),
+                "author": b.get("author", ""),
+                "runtime": b.get("duration"),
+            })
+        chart["entries"] = entries
+        chart["updated"] = iso
+        chart.pop("note", None)
+        fresh += 1
+    doc["status"] = "live"
+    doc["snapshot_date"] = iso
+    doc["note"] = "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date."
+    CHARTS_JSON.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"  ✓ Homepage charts.json refreshed ({fresh}/{len(doc.get('charts', []))} charts)")
+
+
 # ── Main ─────────────────────────────────────────────────────────────
 
 def main():
@@ -720,13 +761,15 @@ def main():
     print("  Gutenberg AI (curated)...")
     gut_ai = get_gutenberg_ai()
 
-    html = build_html({
+    data = {
         "nyt_fiction":    nyt_f,
         "nyt_nonfiction": nyt_nf,
         "popvortex":      pv,
         "librivox":       lv,
         "gutenberg_ai":   gut_ai,
-    })
+    }
+    html = build_html(data)
+    update_charts_json(data)
 
     OUTPUT_FILE.write_text(html, encoding="utf-8")
     print(f"  ✓ Written to {OUTPUT_FILE}")

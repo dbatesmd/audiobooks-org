@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://www.audiobooks.org';
+const SITE = 'https://audiobooks.org';
 
 const data = JSON.parse(readFileSync(join(root, 'src/data/books.json'), 'utf8'));
 const slugs = data.books.map((b) => b.slug);

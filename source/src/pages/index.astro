@@ -60,8 +60,8 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
         <div class="blockhead"><h3>Bestseller charts</h3><a href="/bestsellers.html">Live charts →</a></div>
         {chartHeads.map((c) => (
           <div class="headline" data-narration={c.ai ? 'ai' : 'human ai'}>
-            <div class="date">{c.name} · chart dated {c.updated} (snapshot)</div>
-            <h5><a href="/bestsellers/">#1: {c.top.title}</a></h5>
+            <div class="date">{c.name} · chart dated {c.updated}{chartsData.status === 'live' ? '' : ' (snapshot)'}</div>
+            <h5><a href="/bestsellers.html">#1: {c.top.title}</a></h5>
             <p>{c.top.author}{c.free ? ' · Free chart' : ''}{c.ai ? ' · AI-narrated classics' : ''} — full Top 10 on the charts page.</p>
           </div>
         ))}

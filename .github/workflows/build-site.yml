@@ -1,0 +1,37 @@
+name: Build site from source
+
+# Any change pushed to source/ (book data, pages, layout) is rebuilt and
+# published to the repo root, which Hostinger serves. Commits made here use
+# GITHUB_TOKEN, so they do not re-trigger this workflow.
+on:
+  push:
+    branches: [main]
+    paths: ['source/**', 'scripts/build_site.sh']
+  workflow_dispatch:
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: source/package-lock.json
+      - name: Build and publish to repo root
+        run: bash scripts/build_site.sh
+      - name: Commit built site
+        run: |
+          git config user.name  "Audiobooks.org Bot"
+          git config user.email "bot@audiobooks.org"
+          git add -A
+          git diff --staged --quiet || git commit -m "build: publish site from source ($(git rev-parse --short HEAD))"
+          git pull --rebase
+          git push

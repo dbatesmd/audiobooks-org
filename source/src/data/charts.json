@@ -1,1 +1,358 @@
-{"charts":[{"ai_narrated":false,"entries":[{"author":"Rebecca Yarros","genre":null,"listen_domain":"audible.com","rank":1,"runtime":null,"title":"THRESHING DAY","weeks_on_list":null},{"author":"Kathryn Stockett","genre":null,"listen_domain":"audible.com","rank":2,"runtime":null,"title":"THE CALAMITY CLUB","weeks_on_list":5},{"author":"Matt Dinniman","genre":null,"listen_domain":"audible.com","rank":3,"runtime":null,"title":"DUNGEON CRAWLER CARL","weeks_on_list":17},{"author":"Colleen Hoover","genre":null,"listen_domain":"audible.com","rank":4,"runtime":null,"title":"VERITY","weeks_on_list":20},{"author":"Matt Dinniman","genre":null,"listen_domain":"audible.com","rank":5,"runtime":null,"title":"CARL'S DOOMSDAY SCENARIO","weeks_on_list":13},{"author":"Matt Dinniman","genre":null,"listen_domain":"audible.com","rank":6,"runtime":null,"title":"THE DUNGEON ANARCHIST'S COOKBOOK","weeks_on_list":12},{"author":"Sally Hepworth","genre":null,"listen_domain":"audible.com","rank":7,"runtime":null,"title":"MAD MABEL","weeks_on_list":3},{"author":"Matt Dinniman","genre":null,"listen_domain":"audible.com","rank":8,"runtime":null,"title":"THE GATE OF THE FERAL GODS","weeks_on_list":7},{"author":"Dennis E. Taylor","genre":null,"listen_domain":"audible.com","rank":9,"runtime":null,"title":"THE INFINITE EXTENT","weeks_on_list":null},{"author":"Allen Levi","genre":null,"listen_domain":"audible.com","rank":10,"runtime":null,"title":"THEO OF GOLDEN","weeks_on_list":10}],"free":false,"id":"nyt-fiction","name":"NYT Fiction","source":"New York Times audio fiction bestsellers, as charted on the live site","updated":"2026-10-26"},{"ai_narrated":false,"entries":[{"author":"Charles Spencer","genre":null,"listen_domain":"audible.com","rank":1,"runtime":null,"title":"SWAN SONG","weeks_on_list":null},{"author":"Christian Craighead","genre":null,"listen_domain":"audible.com","rank":2,"runtime":null,"title":"ONE MAN IN","weeks_on_list":null},{"author":"Hayden Panettiere","genre":null,"listen_domain":"audible.com","rank":3,"runtime":null,"title":"THIS IS ME","weeks_on_list":3},{"author":"Sarah Longwell","genre":null,"listen_domain":"audible.com","rank":4,"runtime":null,"title":"HOW TO EAT AN ELEPHANT","weeks_on_list":null},{"author":"Sylvester Stallone","genre":null,"listen_domain":"audible.com","rank":5,"runtime":null,"title":"THE STEPS","weeks_on_list":null},{"author":"Colin Kaepernick with Nick Chiles","genre":null,"listen_domain":"audible.com","rank":6,"runtime":null,"title":"THE PERILOUS FIGHT","weeks_on_list":null},{"author":"Kai Bird with Susan Goldmark","genre":null,"listen_domain":"audible.com","rank":7,"runtime":null,"title":"AMERICAN SCOUNDREL","weeks_on_list":null},{"author":"Bessel van der Kolk","genre":null,"listen_domain":"audible.com","rank":8,"runtime":null,"title":"THE BODY KEEPS THE SCORE","weeks_on_list":71},{"author":"Maggie Haberman and Jonathan Swan","genre":null,"listen_domain":"audible.com","rank":9,"runtime":null,"title":"REGIME CHANGE","weeks_on_list":4},{"author":"Malcolm Gladwell","genre":null,"listen_domain":"audible.com","rank":10,"runtime":null,"title":"THE AMERICAN WAY OF KILLING","weeks_on_list":null}],"free":false,"id":"nyt-nonfiction","name":"NYT Nonfiction","source":"New York Times audio nonfiction bestsellers, as charted on the live site","updated":"2026-10-26"},{"ai_narrated":false,"entries":[{"author":"Collin Gosselin","genre":null,"listen_domain":"audible.com","rank":1,"runtime":null,"title":"In the Shadow of Eight","weeks_on_list":null},{"author":"Philip Anthony Mitchell","genre":null,"listen_domain":"audible.com","rank":3,"runtime":null,"title":"Contend","weeks_on_list":null},{"author":"Kathryn Stockett","genre":null,"listen_domain":"audible.com","rank":4,"runtime":null,"title":"The Calamity Club: A Novel","weeks_on_list":null},{"author":"Lee Child & Andrew Child","genre":null,"listen_domain":"audible.com","rank":5,"runtime":null,"title":"Chain Reaction: A Reacher Novel (Unabridged)","weeks_on_list":null},{"author":"Matt Dinniman","genre":null,"listen_domain":"audible.com","rank":6,"runtime":null,"title":"Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)","weeks_on_list":null},{"author":"Libby Page","genre":null,"listen_domain":"audible.com","rank":7,"runtime":null,"title":"This Book Made Me Think of You (Unabridged)","weeks_on_list":null},{"author":"Harper Lee","genre":null,"listen_domain":"audible.com","rank":9,"runtime":null,"title":"To Kill a Mockingbird","weeks_on_list":null},{"author":"Matt Dinniman","genre":null,"listen_domain":"audible.com","rank":10,"runtime":null,"title":"Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)","weeks_on_list":null}],"free":false,"id":"audible-popvortex","name":"Audible / PopVortex","note":"Ranks 2 and 8 were not visible in the text extraction (fetch gaps per the audit, not confirmed site gaps). Entries keep their true chart ranks; the missing ranks are NOT renumbered or filled. The live page states an AI-narrated badge marks synthetic-voice titles in the paid charts, but which entries carry it is not visible in extraction, so no per-entry AI flag is set here.","source":"Audible bestsellers via PopVortex, as charted on the live site (the live page names both sources in its intro; the block label itself is not text-visible)","updated":"2026-10-26"},{"ai_narrated":false,"entries":[{"author":"Alexandre Dumas","genre":null,"listen_domain":"librivox.org","rank":1,"runtime":"49:43:15","title":"Count of Monte Cristo","weeks_on_list":null},{"author":"Honoré de Balzac","genre":null,"listen_domain":"librivox.org","rank":2,"runtime":"9:09:20","title":"Letters of Two Brides","weeks_on_list":null},{"author":"Charles Dickens","genre":null,"listen_domain":"librivox.org","rank":3,"runtime":"43:30:19","title":"Bleak House","weeks_on_list":null},{"author":"Anatole France","genre":null,"listen_domain":"librivox.org","rank":4,"runtime":"9:04:31","title":"Penguin Island","weeks_on_list":null},{"author":"F. Scott Fitzgerald","genre":null,"listen_domain":"librivox.org","rank":5,"runtime":"8:56:24","title":"This Side of Paradise","weeks_on_list":null},{"author":"Frances Hodgson Burnett","genre":null,"listen_domain":"librivox.org","rank":6,"runtime":"9:08:25","title":"Secret Garden","weeks_on_list":null},{"author":"Alexandre Dumas","genre":null,"listen_domain":"librivox.org","rank":7,"runtime":"25:43:08","title":"Twenty Years After","weeks_on_list":null},{"author":"Mark Twain","genre":null,"listen_domain":"librivox.org","rank":8,"runtime":"10:42:07","title":"Adventures of Huckleberry Finn","weeks_on_list":null},{"author":"Joseph Conrad","genre":null,"listen_domain":"librivox.org","rank":9,"runtime":"4:10:12","title":"Heart of Darkness","weeks_on_list":null},{"author":"Homer","genre":null,"listen_domain":"librivox.org","rank":10,"runtime":"11:18:25","title":"Odyssey","weeks_on_list":null}],"free":true,"id":"librivox","name":"LibriVox","source":"LibriVox free public-domain chart, as charted on the live site","updated":"2026-10-26"},{"ai_narrated":true,"entries":[{"author":"Mary Shelley","genre":null,"listen_domain":"archive.org","rank":1,"runtime":"~8 hrs","title":"Frankenstein","weeks_on_list":null},{"author":"Bram Stoker","genre":null,"listen_domain":"archive.org","rank":2,"runtime":"~16 hrs","title":"Dracula","weeks_on_list":null},{"author":"Jane Austen","genre":null,"listen_domain":"archive.org","rank":3,"runtime":"~12 hrs","title":"Pride and Prejudice","weeks_on_list":null},{"author":"Oscar Wilde","genre":null,"listen_domain":"archive.org","rank":4,"runtime":"~9 hrs","title":"The Picture of Dorian Gray","weeks_on_list":null},{"author":"Jack London","genre":null,"listen_domain":"archive.org","rank":5,"runtime":"~3 hrs","title":"The Call of the Wild","weeks_on_list":null},{"author":"William Shakespeare","genre":null,"listen_domain":"archive.org","rank":6,"runtime":"~2 hrs","title":"Romeo and Juliet","weeks_on_list":null},{"author":"Herman Melville","genre":null,"listen_domain":"archive.org","rank":7,"runtime":"~24 hrs","title":"Moby Dick","weeks_on_list":null},{"author":"Lewis Carroll","genre":null,"listen_domain":"archive.org","rank":8,"runtime":"~3 hrs","title":"Alice's Adventures in Wonderland","weeks_on_list":null},{"author":"Nathaniel Hawthorne","genre":null,"listen_domain":"archive.org","rank":9,"runtime":"~8 hrs","title":"The Scarlet Letter","weeks_on_list":null},{"author":"Charlotte Perkins Gilman","genre":null,"listen_domain":"archive.org","rank":10,"runtime":"~1 hr","title":"The Yellow Wallpaper","weeks_on_list":null}],"free":true,"id":"gutenberg-ai","name":"Gutenberg AI","note":"AI narration is a property of this chart as presented on the live site (AI-narrated classics, free via archive.org); it is flagged at chart level only. The live site does not show a per-title voice engine for these entries, so no engine is recorded per title. Runtimes are the live chart's approximate figures.","source":"Project Gutenberg AI-narrated classics chart, as charted on the live site","updated":"2026-10-26"}],"note":"Static snapshot of the five daily charts as published on the live site's /bestsellers.html on 2026-10-26, ported 2026-10-26. Marked as a snapshot pending the daily chart pipeline — do NOT present as live data after the snapshot date. The live page's extraction showed the two NYT charts twice (duplicate blocks); each chart is stored once here. Genre tags are not visible in the text extraction of the charts page, so genre is null throughout rather than guessed. The stale May-2026 chart snapshots embedded on the live /paid-platforms.html were deliberately NOT ported (audit drop list).","snapshot_date":"2026-10-26","source_page":"https://audiobooks.org/bestsellers.html","status":"snapshot"}
+{
+  "charts": [
+    {
+      "ai_narrated": false,
+      "entries": [
+        {
+          "rank": 1,
+          "title": "A COURT OF SPLINTERED HARMONY",
+          "author": "Sarah J. Maas",
+          "runtime": null
+        },
+        {
+          "rank": 2,
+          "title": "DUNGEON CRAWLER CARL",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 3,
+          "title": "THE CALAMITY CLUB",
+          "author": "Kathryn Stockett",
+          "runtime": null
+        },
+        {
+          "rank": 4,
+          "title": "CARL'S DOOMSDAY SCENARIO",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 5,
+          "title": "MAD MABEL",
+          "author": "Sally Hepworth",
+          "runtime": null
+        },
+        {
+          "rank": 6,
+          "title": "THE DUNGEON ANARCHIST'S COOKBOOK",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 7,
+          "title": "THE GATE OF THE FERAL GODS",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 8,
+          "title": "THE WITCH",
+          "author": "Freida McFadden",
+          "runtime": null
+        },
+        {
+          "rank": 9,
+          "title": "THE BUTCHER'S MASQUERADE",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 10,
+          "title": "THE EYE OF THE BEDLAM BRIDE",
+          "author": "Matt Dinniman",
+          "runtime": null
+        }
+      ],
+      "free": false,
+      "id": "nyt-fiction",
+      "name": "NYT Fiction",
+      "source": "New York Times audio fiction bestsellers, as charted on the live site",
+      "updated": "2026-12-15"
+    },
+    {
+      "ai_narrated": false,
+      "entries": [
+        {
+          "rank": 1,
+          "title": "DADDY ISSUES",
+          "author": "Sofia Franklyn",
+          "runtime": null
+        },
+        {
+          "rank": 2,
+          "title": "IN THE SHADOW OF EIGHT",
+          "author": "Collin Gosselin with Allie Kingsley Baker",
+          "runtime": null
+        },
+        {
+          "rank": 3,
+          "title": "DEPARTMENT OF FATE",
+          "author": "Rachel Maddow",
+          "runtime": null
+        },
+        {
+          "rank": 4,
+          "title": "CRYING ON THE KITCHEN FLOOR",
+          "author": "Trisha Paytas",
+          "runtime": null
+        },
+        {
+          "rank": 5,
+          "title": "BLOCKERS",
+          "author": "Michael Lewis",
+          "runtime": null
+        },
+        {
+          "rank": 6,
+          "title": "NINE LIVES, NO WIVES, AND 69 CONCUBINES",
+          "author": "Katt Williams",
+          "runtime": null
+        },
+        {
+          "rank": 7,
+          "title": "VIBE",
+          "author": "Adam Grant",
+          "runtime": null
+        },
+        {
+          "rank": 8,
+          "title": "FRIENDS, LOVERS, AND THE BIG TERRIBLE THING",
+          "author": "Matthew Perry",
+          "runtime": null
+        },
+        {
+          "rank": 9,
+          "title": "THE STEPS",
+          "author": "Sylvester Stallone",
+          "runtime": null
+        },
+        {
+          "rank": 10,
+          "title": "THE AMERICAN WAY OF KILLING",
+          "author": "Malcolm Gladwell",
+          "runtime": null
+        }
+      ],
+      "free": false,
+      "id": "nyt-nonfiction",
+      "name": "NYT Nonfiction",
+      "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
+      "updated": "2026-12-15"
+    },
+    {
+      "ai_narrated": false,
+      "entries": [
+        {
+          "rank": 1,
+          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 2,
+          "title": "It's Not Her",
+          "author": "Mary Kubica",
+          "runtime": null
+        },
+        {
+          "rank": 3,
+          "title": "The Calamity Club: A Novel",
+          "author": "Kathryn Stockett",
+          "runtime": null
+        },
+        {
+          "rank": 4,
+          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 5,
+          "title": "Red Rising (Red Rising)",
+          "author": "Pierce Brown",
+          "runtime": null
+        },
+        {
+          "rank": 6,
+          "title": "The 48 Laws of Power",
+          "author": "Robert Greene",
+          "runtime": null
+        },
+        {
+          "rank": 7,
+          "title": "Mad Mabel",
+          "author": "Sally Hepworth",
+          "runtime": null
+        },
+        {
+          "rank": 8,
+          "title": "Theo of Golden (Unabridged)",
+          "author": "Allen Levi",
+          "runtime": null
+        },
+        {
+          "rank": 9,
+          "title": "The Dungeon Anarchist's Cookbook: Dungeon Crawler Carl, Book 3 (Unabridged)",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 10,
+          "title": "The Gate of the Feral Gods: Dungeon Crawler Carl, Book 4 (Unabridged)",
+          "author": "Matt Dinniman",
+          "runtime": null
+        }
+      ],
+      "free": false,
+      "id": "audible-popvortex",
+      "name": "PopVortex (Apple)",
+      "source": "Apple iTunes audiobook chart via PopVortex",
+      "updated": "2026-12-15"
+    },
+    {
+      "ai_narrated": false,
+      "entries": [
+        {
+          "rank": 1,
+          "title": "The Count of Monte Cristo",
+          "author": "Alexandre Dumas",
+          "runtime": "49:43:15"
+        },
+        {
+          "rank": 2,
+          "title": "Letters of Two Brides",
+          "author": "Honoré de Balzac",
+          "runtime": "9:09:20"
+        },
+        {
+          "rank": 3,
+          "title": "Bleak House",
+          "author": "Charles Dickens",
+          "runtime": "43:30:19"
+        },
+        {
+          "rank": 4,
+          "title": "Penguin Island",
+          "author": "Anatole France",
+          "runtime": "9:04:31"
+        },
+        {
+          "rank": 5,
+          "title": "This Side of Paradise",
+          "author": "F. Scott Fitzgerald",
+          "runtime": "8:56:24"
+        },
+        {
+          "rank": 6,
+          "title": "Secret Garden",
+          "author": "Frances Hodgson Burnett",
+          "runtime": "9:08:25"
+        },
+        {
+          "rank": 7,
+          "title": "Twenty Years After",
+          "author": "Alexandre Dumas",
+          "runtime": "25:43:08"
+        },
+        {
+          "rank": 8,
+          "title": "Adventures of Huckleberry Finn",
+          "author": "Mark Twain",
+          "runtime": "10:42:07"
+        },
+        {
+          "rank": 9,
+          "title": "Heart of Darkness",
+          "author": "Joseph Conrad",
+          "runtime": "4:10:12"
+        },
+        {
+          "rank": 10,
+          "title": "Odyssey",
+          "author": "Homer",
+          "runtime": "11:18:25"
+        }
+      ],
+      "free": true,
+      "id": "librivox",
+      "name": "LibriVox new arrivals",
+      "source": "LibriVox recently added (free, public domain)",
+      "updated": "2026-12-15"
+    },
+    {
+      "ai_narrated": true,
+      "entries": [
+        {
+          "rank": 1,
+          "title": "Frankenstein",
+          "author": "Mary Shelley",
+          "runtime": "~8 hrs"
+        },
+        {
+          "rank": 2,
+          "title": "Dracula",
+          "author": "Bram Stoker",
+          "runtime": "~16 hrs"
+        },
+        {
+          "rank": 3,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "runtime": "~12 hrs"
+        },
+        {
+          "rank": 4,
+          "title": "The Picture of Dorian Gray",
+          "author": "Oscar Wilde",
+          "runtime": "~9 hrs"
+        },
+        {
+          "rank": 5,
+          "title": "The Call of the Wild",
+          "author": "Jack London",
+          "runtime": "~3 hrs"
+        },
+        {
+          "rank": 6,
+          "title": "Romeo and Juliet",
+          "author": "William Shakespeare",
+          "runtime": "~2 hrs"
+        },
+        {
+          "rank": 7,
+          "title": "Moby Dick",
+          "author": "Herman Melville",
+          "runtime": "~24 hrs"
+        },
+        {
+          "rank": 8,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "runtime": "~3 hrs"
+        },
+        {
+          "rank": 9,
+          "title": "The Scarlet Letter",
+          "author": "Nathaniel Hawthorne",
+          "runtime": "~8 hrs"
+        },
+        {
+          "rank": 10,
+          "title": "The Yellow Wallpaper",
+          "author": "Charlotte Perkins Gilman",
+          "runtime": "~1 hr"
+        }
+      ],
+      "free": true,
+      "id": "gutenberg-ai",
+      "name": "Gutenberg AI",
+      "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
+      "updated": "2026-12-15"
+    }
+  ],
+  "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
+  "snapshot_date": "2026-12-15",
+  "source_page": "https://audiobooks.org/bestsellers.html",
+  "status": "live"
+}

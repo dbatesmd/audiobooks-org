@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+// News column is plain HTML, edited directly in src/content-html/news.html
+// (ported 2026-12-15 from the live page; Muse's export lacked this page).
+import newsHtml from '../content-html/news.html?raw';
+---
+<BaseLayout title="Audiobook News — New Releases, Free Listening, Deals & More — Audiobooks.org" description="New releases, free listening, deals and narrators — checked, dated, and written for listeners.">
+  <section class="hero">
+    <div class="kicker">News</div>
+    <h1>Audiobook news</h1>
+    <p>New releases, free listening, deals and narrators — checked, dated, and written for listeners.</p>
+  </section>
+  <div class="main">
+    <div class="news"><Fragment set:html={newsHtml} /></div>
+    <BucketsRail />
+  </div>
+</BaseLayout>
