@@ -151,14 +151,14 @@
         },
         {
           "rank": 2,
-          "title": "It's Not Her",
-          "author": "Mary Kubica",
+          "title": "The Calamity Club: A Novel",
+          "author": "Kathryn Stockett",
           "runtime": null
         },
         {
           "rank": 3,
-          "title": "The Calamity Club: A Novel",
-          "author": "Kathryn Stockett",
+          "title": "It's Not Her",
+          "author": "Mary Kubica",
           "runtime": null
         },
         {
@@ -175,32 +175,32 @@
         },
         {
           "rank": 6,
-          "title": "Mad Mabel",
-          "author": "Sally Hepworth",
-          "runtime": null
-        },
-        {
-          "rank": 7,
-          "title": "Theo of Golden (Unabridged)",
-          "author": "Allen Levi",
-          "runtime": null
-        },
-        {
-          "rank": 8,
           "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
           "author": "Matt Dinniman",
           "runtime": null
         },
         {
-          "rank": 9,
+          "rank": 7,
+          "title": "The 48 Laws of Power",
+          "author": "Robert Greene",
+          "runtime": null
+        },
+        {
+          "rank": 8,
           "title": "The Dungeon Anarchist's Cookbook: Dungeon Crawler Carl, Book 3 (Unabridged)",
           "author": "Matt Dinniman",
           "runtime": null
         },
         {
+          "rank": 9,
+          "title": "Theo of Golden (Unabridged)",
+          "author": "Allen Levi",
+          "runtime": null
+        },
+        {
           "rank": 10,
-          "title": "The 48 Laws of Power",
-          "author": "Robert Greene",
+          "title": "Mad Mabel",
+          "author": "Sally Hepworth",
           "runtime": null
         }
       ],
