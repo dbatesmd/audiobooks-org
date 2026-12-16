@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+import NarrationBadge from '../components/NarrationBadge.astro';
+import chartsData from '../data/charts.json';
+
+// Bestseller charts — ported (redesigned) from the live site's
+// /bestsellers.html. Data lives in src/data/charts.json and is a dated
+// SNAPSHOT (2026-10-26) until the daily chart pipeline feeds this file;
+// the snapshot date is shown on the page, never hidden.
+const charts = chartsData.charts;
+const fmtDate = (iso) =>
+  new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<BaseLayout title="Audiobook Bestseller Charts — Audiobooks.org" description="Five audiobook bestseller charts in one place — NYT fiction and nonfiction, Audible, LibriVox and Gutenberg AI — with free routes and AI-narrated titles flagged.">
+  <div class="hero">
+    <div class="kicker">📊 Charts</div>
+    <h1>Five bestseller charts, paid and free, in one place.</h1>
+    <p>NYT fiction and nonfiction, Audible's bestsellers, and the two free charts — LibriVox and Gutenberg AI. AI-narrated titles are badged, free titles are marked, and every chart carries the date it was captured.</p>
+  </div>
+
+  <div class="main">
+    <div class="news">
+      <p style="font-size:13px;color:#55606b;line-height:1.55;background:#f4f4f2;border:1px solid #d9d9d2;border-radius:10px;padding:10px 12px;margin:0 0 18px">
+        <b>Affiliate disclosure:</b> paid chart links earn a small commission at no extra cost to you. Free chart links earn nothing — we include them because they're genuinely great.
+      </p>
+      <p style="font-size:13px;color:#7a2b12;line-height:1.55;background:#fff3df;border:1px solid #f0d39a;border-radius:10px;padding:10px 12px;margin:0 0 22px">
+        <b>Snapshot:</b> these charts were captured from the live lists on {fmtDate(chartsData.snapshot_date)} and are marked as a snapshot until the daily chart pipeline is connected. For a book's price across every store, use its <a href="/price-check/">price-check page</a>.
+      </p>
+
+      {charts.map((chart) => (
+        <section class="block">
+          <div class="blockhead">
+            <h3>{chart.name}</h3>
+            <span class="sample">Updated {fmtDate(chart.updated)}</span>
+          </div>
+          <p style="font-size:12.5px;color:#9aa3ad;margin:-6px 0 10px">{chart.source}{chart.free ? ' · Free' : ''}</p>
+          {chart.note && <p style="font-size:12.5px;color:#77808a;line-height:1.5;margin:0 0 10px">{chart.note}</p>}
+          <table>
+            <tr><th style="width:44px">#</th><th>Title</th><th>Author</th><th>Details</th></tr>
+            {chart.entries.map((e) => (
+              <tr data-narration={chart.ai_narrated ? 'ai' : 'human ai'}>
+                <td><b>{e.rank}</b></td>
+                <td><b>{e.title}</b>{chart.ai_narrated && <><br /><NarrationBadge type="ai" /></>}</td>
+                <td>{e.author}</td>
+                <td>
+                  {e.weeks_on_list != null && <>{e.weeks_on_list} wks on list<br /></>}
+                  {e.runtime && <>{e.runtime}<br /></>}
+                  {chart.free ? 'Free · ' : ''}Listen: {e.listen_domain}
+                </td>
+              </tr>
+            ))}
+          </table>
+        </section>
+      ))}
+
+      <p id="narr-empty" style="display:none;font-size:13.5px;color:#55606b">No chart titles match that narration filter — switch back to Both to see every chart.</p>
+    </div>
+
+    <BucketsRail />
+  </div>
+</BaseLayout>
