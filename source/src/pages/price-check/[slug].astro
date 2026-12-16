@@ -1,0 +1,343 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BucketsRail from '../../components/BucketsRail.astro';
+import NarrationBadge from '../../components/NarrationBadge.astro';
+import data from '../../data/books.json';
+
+export function getStaticPaths() {
+  return data.books.map((b) => ({ params: { slug: b.slug }, props: { book: b } }));
+}
+
+const { book } = Astro.props;
+const all = data.books;
+const searchEntries = all.flatMap((b) => [{ label: b.title, slug: b.slug }, ...((b.search_aliases || []).map((a) => ({ label: a, slug: b.slug })))]);
+const seriesBooks = book.series ? all.filter((b) => b.series === book.series && !b.hub).sort((x, y) => (x.series_position || 0) - (y.series_position || 0)) : [];
+const seriesHub = book.series ? all.find((b) => b.hub && b.series === book.series) : null;
+const kobo = book.prices?.kobo;
+const chirp = book.prices?.chirp;
+const libro = book.prices?.librofm;
+// Clickable rows (Phase 1): destinations live in book.links.*; network
+// wrappers are site-level constants here. Audible earns via the Associates
+// tag — product link where an ASIN is verified, tagged search link
+// otherwise (the bestsellers bot's house pattern). Libro.fm earns via the
+// Awin deep link (ued = stored destination, clickref = book slug). Kobo
+// and Chirp slots read a full affiliate URL from links.* when Phase 2
+// lands one; until then they render plain, exactly as before.
+const AFF_TAG = 'audiobooksorg';
+const audibleUrl =
+  book.links?.audible ||
+  (book.asin
+    ? `https://www.audible.com/pd/${book.asin}?tag=${AFF_TAG}`
+    : `https://www.audible.com/search?tag=${AFF_TAG}&keywords=${encodeURIComponent(`${book.title} ${book.author}`)}`);
+const libroUrl =
+  libro && book.links?.librofm
+    ? `https://www.awin1.com/cread.php?awinmid=25361&awinaffid=2918815&clickref=${book.slug}&ued=${encodeURIComponent(book.links.librofm)}`
+    : null;
+const koboUrl = book.links?.kobo || null;
+const chirpUrl = book.links?.chirp || null;
+const freeUrl = book.links?.internet_archive || book.links?.overdrive || null;
+const linkStyle = 'color:#1d4ed8;text-decoration:none';
+const hasPrices = Object.keys(book.prices || {}).length > 0;
+const fullyChecked = Boolean(book.verdict) || hasPrices;
+const fmtLen = (h) => {
+  if (h == null) return 'Pending';
+  const total = Math.round(h * 60);
+  const H = Math.floor(total / 60);
+  const M = total % 60;
+  if (H === 0) return `${M} min${M === 1 ? '' : 's'}`;
+  const hrs = `${H} hr${H === 1 ? '' : 's'}`;
+  return M === 0 ? hrs : `${hrs} ${M} min${M === 1 ? '' : 's'}`;
+};
+const spotifyCell =
+  book.spotify_included === true
+    ? `Included with Premium${book.length_hours ? ` — this book is ${fmtLen(book.length_hours)} of your 15 hrs/month` : ''}`
+    : book.spotify_included === false
+      ? 'Not in the Premium included catalogue — buy à la carte or use another route'
+      : 'Pending — we never guess Spotify inclusion';
+// JSON-LD from verified fields only: title, author, narrator when known,
+// and an offer only when a dated, verified price exists in the record.
+const ld = book.hub
+  ? { '@context': 'https://schema.org', '@type': 'CreativeWorkSeries', name: book.title, author: { '@type': 'Person', name: book.author } }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'Audiobook',
+      name: book.title,
+      author: { '@type': 'Person', name: book.author },
+    };
+if (!book.hub && book.narrator) ld.readBy = { '@type': 'Person', name: book.narrator };
+if (!book.hub && kobo) ld.offers = { '@type': 'Offer', price: kobo.amount.toFixed(2), priceCurrency: kobo.currency };
+---
+<BaseLayout title={`${book.title} audiobook price-check — Audiobooks.org`} description={`Price check: ${book.title} by ${book.author} — every way to get the audiobook: free library routes, cheapest copy to own, and plan inclusion, checked and dated.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <div class="hero">
+    <div class="kicker">Price-check</div>
+    <h1>{book.title}</h1>
+    {book.hub ? (
+      <p>by {book.author} · The complete series — all {seriesBooks.length} books, every narration compared</p>
+    ) : (
+      <p>by {book.author}{book.release_date ? ` · Audiobook release: ${book.release_date}` : ''} · {fmtLen(book.length_hours) === 'Pending' ? 'Length: pending' : `Length: ${fmtLen(book.length_hours)}`}</p>
+    )}
+    <p style="margin-top:10px"><NarrationBadge type={book.narration_type} narrator={book.narrator} />{book.voice_engine && <span style="font-size:12.5px;color:#55606b"> · Voice engine: {book.voice_engine}</span>}</p>
+  </div>
+
+  <div class="main">
+    <div class="news">
+
+      <section class="block">
+        <div class="blockhead"><h3>{book.hub ? `Series guide: ${book.title}` : `Price-check: ${book.title}`}</h3><span class="sample">{book.checked_date ? `Checked ${book.checked_date}` : 'Seed record — full check queued'}</span></div>
+
+        <form action="/price-check/" method="get" style="display:flex;gap:8px;margin-bottom:16px" onsubmit="return false">
+          <input id="pc2-q" list="pc2-list" placeholder="Check another book…" autocomplete="off"
+                 style="flex:1;padding:10px 12px;font-size:14px;border:1.5px solid #d9d2bd;border-radius:8px" />
+          <datalist id="pc2-list">
+            {searchEntries.map((e) => <option value={e.label} data-slug={e.slug}></option>)}
+          </datalist>
+          <button type="button" id="pc2-go" style="padding:10px 18px;font-weight:800;border:0;border-radius:8px;background:#1b2a4a;color:#fff;cursor:pointer">Check prices</button>
+        </form>
+        <p id="pc2-miss" style="display:none;font-size:13.5px;color:#7a2b12;line-height:1.5;background:#fff3df;border:1px solid #f0d39a;border-radius:10px;padding:10px 12px;margin:-6px 0 16px"></p>
+        <script is:inline>
+          (function () {
+            var input = document.getElementById('pc2-q');
+            var btn = document.getElementById('pc2-go');
+            var miss = document.getElementById('pc2-miss');
+            var opts = {};
+            document.querySelectorAll('#pc2-list option').forEach(function (o) {
+              opts[o.value.toLowerCase()] = o.getAttribute('data-slug');
+            });
+            function normalise(s) {
+              return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(audiobook|audio book)\b/g, '').replace(/\s+/g, ' ').trim();
+            }
+            // Fire-and-forget demand logging (anonymous, aggregate only) —
+            // same contract as the homepage search: hits and misses both log.
+            function logQuery(raw, matched) {
+              try {
+                fetch('https://api.audiobooks.org/log-query', {
+                  method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+                  body: JSON.stringify({ q: raw, normalised: normalise(raw), matched: matched, page: location.pathname, narration: (function(){try{return localStorage.getItem('ab-narration')||'both'}catch(e){return 'both'}})() })
+                }).catch(function () {});
+              } catch (e) {}
+            }
+            var lastHandled = '';
+            function go() {
+              var raw = input.value || '';
+              if (!raw.trim()) return;
+              // 'change' and the button click can both fire for one search.
+              if (raw === lastHandled) return;
+              lastHandled = raw;
+              var slug = opts[raw.toLowerCase()];
+              if (!slug) {
+                var n = normalise(raw);
+                Object.keys(opts).forEach(function (k) { if (normalise(k) === n) slug = opts[k]; });
+              }
+              if (!slug) {
+                // Containment: a catalogue title (or alias) whose words all
+                // appear in the query matches — longest wins. Shortened
+                // queries match only when exactly one book qualifies.
+                var qToks = n.split(' ').filter(Boolean);
+                var best = null, bestLen = -1, rev = {};
+                Object.keys(opts).forEach(function (k) {
+                  var kn = normalise(k);
+                  var kToks = kn.split(' ').filter(Boolean);
+                  if (kToks.length > 1 && kToks.every(function (t) { return qToks.indexOf(t) !== -1; }) && kn.length > bestLen) { bestLen = kn.length; best = opts[k]; }
+                  if (qToks.length > 1 && qToks.every(function (t) { return kToks.indexOf(t) !== -1; })) rev[opts[k]] = true;
+                });
+                if (best) slug = best;
+                else { var rs = Object.keys(rev); if (rs.length === 1) slug = rs[0]; }
+              }
+              if (slug) { logQuery(raw, slug); window.location.href = '/price-check/' + slug + '/'; return; }
+              logQuery(raw, null);
+              miss.style.display = '';
+              miss.innerHTML = 'We haven\u2019t checked <b></b> yet — it\u2019s now in our checking queue (most titles are checked within 1\u20132 days).';
+              miss.querySelector('b').textContent = raw;
+            }
+            btn.addEventListener('click', go);
+            input.addEventListener('change', go);
+            input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); go(); } });
+            input.addEventListener('input', function () { lastHandled = ''; });
+          })();
+        </script>
+
+        {book.hub ? (
+          <div>
+            {book.public_note && <p style="font-size:15px;line-height:1.6;color:#17202a">{book.public_note}</p>}
+            <div style="margin-top:14px">
+              {seriesBooks.map((b) => (
+                <div style="border:1px solid #e7e2d4;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff">
+                  <b>Book {b.series_position}: <a href={`/price-check/${b.slug}/`}>{b.title}</a></b><br />
+                  <span style="font-size:13px;color:#55606b">Jim Dale edition: {fmtLen(b.length_hours)}{b.prices?.kobo ? ` · Kobo $${b.prices.kobo.amount.toFixed(2)} (checked ${b.prices.kobo.checked_date})` : ''} · Also narrated by Stephen Fry and in a full-cast edition — all three compared on the book's page.</span>
+                </div>
+              ))}
+            </div>
+            <div id="compare-narrations" style="margin-top:26px">
+              <h4 style="font-family:Georgia,serif;color:#1b2a4a;margin:0 0 6px;font-size:19px">Dale, Fry, or full-cast? The three narrations compared</h4>
+              <p style="font-size:13.5px;color:#55606b;line-height:1.55;margin:0 0 12px">Same books, three very different listens — this is the real choice in this series. Ratings are Audible's for <i>Sorcerer's Stone</i>, checked November 4, 2026; every edition of every book sits between 4.8 and 4.9, so the differences are taste, price and where you can hear them — not quality.</p>
+
+              <div style="border:1px solid #e7e2d4;border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff">
+                <b>Jim Dale — the American recording</b>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#44505c;line-height:1.55">One narrator performing every character — for two decades the default US listen, and still the most-rated: <b>★ 4.9 from 204,276 ratings</b> on Audible (Book 1). Book 1 runs 8 hrs 18; the set totals about 116 hours.</p>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#44505c;line-height:1.55"><b>Cost:</b> Kobo $29.99 (Books 1–3) and $44.99 (Books 4–7) — $269.93 for all seven — or one Audible credit per book. <b>Included:</b> all seven on Kobo Plus Listen ($7.99/mo) and on Spotify Premium in North America. <b>Free:</b> Hoopla, and Libby/OverDrive catalogues (expect holds).</p>
+                <p style="margin:10px 0 4px;font-size:13px;color:#17202a"><b>Hear him</b> — the Sorting Hat scene (Chapter 7), published by Audible:</p>
+                <audio controls preload="none" src="https://assets.ctfassets.net/qpn1gztbusu2/1XsCFKyrtOIczICMbj6Fdf/8d6215674ac290bb75a66f3162d88bd2/B017V4IM1G_DALE_03.mp3" data-sample="potter-dale-sorting-hat" style="width:100%;max-width:560px"></audio>
+              </div>
+
+              <div style="border:1px solid #e7e2d4;border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff">
+                <b>Stephen Fry — the British recording</b>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#44505c;line-height:1.55">A warmer, storyteller's reading — less a one-man cast, more being read to by the ideal uncle. <b>★ 4.9 from 3,486 ratings</b> on Audible US (Book 1): the same score as Dale from a smaller pool, because the US listing is newer. Book 1 runs 8 hrs 25.</p>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#44505c;line-height:1.55"><b>Cost:</b> mirrors Dale on Kobo US where checked ($29.99 for Book 1, $44.99 for Goblet of Fire), or one Audible credit per book. <b>Included:</b> Spotify Premium in every market — and in the US both narrations are on Spotify, so you can pick your voice; Kobo's Fry listings are also in Kobo Plus. <b>Free:</b> listed on Hoopla.</p>
+                <p style="margin:10px 0 4px;font-size:13px;color:#17202a"><b>Hear him</b> — the same Sorting Hat passage, so you can compare like with like:</p>
+                <audio controls preload="none" src="https://assets.ctfassets.net/qpn1gztbusu2/261evxACygTXioiSqG7Mzb/26e6fc653f5fa5af4070c4ba3bd10de8/B0D1CSXB3Z_FRY_01.mp3" data-sample="potter-fry-sorting-hat" style="width:100%;max-width:560px"></audio>
+                <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad">Both samples stream from Audible's own <a href="https://www.audible.com/blog/article-harry-potter-dale-fry">Dale vs Fry comparison</a> — the only official side-by-side that exists.</p>
+              </div>
+
+              <div style="border:1px solid #e7e2d4;border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff">
+                <b>Full-cast — the Audible Original dramatisation (2025–26)</b>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#44505c;line-height:1.55">Not a reading but a production: 200+ actors across the series, sound design, Dolby Atmos. <b>★ 4.8 from 17,635 ratings</b> on Book 1 — a notch behind the single narrators there, but level with Dale at 4.9 by <i>Goblet of Fire</i>. Book 1 runs 8 hrs 41; the set was completed in May 2026.</p>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#44505c;line-height:1.55"><b>Cost and availability:</b> Audible only — one credit per book. It is not sold by any other store and is not on Spotify, Kobo Plus, Hoopla or Libby; there is no subscription or free route to this version.</p>
+                <p style="margin:10px 0 4px;font-size:13px;color:#17202a"><b>Hear them</b> — the official trailer, from Pottermore Publishing and Audible:</p>
+                <div style="position:relative;padding-top:56.25%;max-width:560px">
+                  <iframe src="https://www.youtube.com/embed/3515wosXcVk" title="Harry Potter full-cast audio editions — official trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px"></iframe>
+                </div>
+                <p style="margin:6px 0 0;font-size:12px;color:#9aa3ad">A longer preview plays on the <a href="https://www.audible.com/pd/Harry-Potter-and-the-Sorcerers-Stone-Full-Cast-Edition-Audiobook/B0F14RPXHR?tag=audiobooksorg">edition's Audible page</a>.</p>
+              </div>
+
+              <h4 style="font-family:Georgia,serif;color:#1b2a4a;margin:18px 0 6px;font-size:17px">The whole series: what it costs</h4>
+              <table>
+                <tr><th>Way through all seven</th><th>Cost</th><th>Notes</th></tr>
+                <tr><td><b>Own them — Kobo</b> (Dale or Fry)</td><td>$269.93</td><td>$29.99 × 3 + $44.99 × 4, checked Nov 4, 2026</td></tr>
+                <tr><td><b>Own them — Audible</b></td><td>7 credits</td><td>About $105 spread over seven months on Premium Plus at $14.95/mo</td></tr>
+                <tr><td><b>Kobo Plus Listen</b></td><td>$7.99/mo</td><td>All seven included while subscribed — the cheapest fast route through the series</td></tr>
+                <tr><td><b>Spotify Premium</b></td><td>Included</td><td>15 listening hours a month, so ~116 hours takes about 8 months without top-ups</td></tr>
+                <tr><td><b>Free — library</b></td><td>Free</td><td>Hoopla (borrow limits apply) and Libby/OverDrive (expect holds)</td></tr>
+                <tr><td><b>Full-cast set</b></td><td>7 credits</td><td>Audible only — no bundle, subscription or library route</td></tr>
+              </table>
+              <p style="font-size:12.5px;color:#77808a;margin-top:8px">No store sells the seven audiobooks as a discounted bundle — we checked Audible, Kobo, Chirp, Apple Books and Google Play on November 4, 2026. (Kobo's $69.99 "Complete Collection" is the ebooks, not the audiobooks.)</p>
+              <script is:inline>
+                document.querySelectorAll('audio[data-sample]').forEach(function (el) {
+                  var fired = false;
+                  el.addEventListener('play', function () {
+                    if (fired) return; fired = true;
+                    if (window.gtag) window.gtag('event', 'sample_play', { sample_id: el.getAttribute('data-sample') });
+                  });
+                });
+              </script>
+            </div>
+
+            <p style="font-size:13.5px;color:#55606b;line-height:1.55">Every book is included with Spotify Premium — Dale in North America, Fry in every market, so US listeners get both — and the Dale editions are free on Hoopla and in Libby/OverDrive catalogues with a participating library card. Runtimes, prices and free routes for each narration are on the individual book pages.</p>
+            {book.sources?.length > 0 && (
+              <p style="font-size:12px;color:#9aa3ad;margin-top:8px">Sources: {book.sources.join(' · ')}</p>
+            )}
+          </div>
+        ) : (
+          <>
+        {book.verdict ? (
+          <p style="font-size:15px;line-height:1.55;color:#17202a;background:#fff8e6;border:1px solid #f0d39a;border-radius:12px;padding:14px 16px"><b>Our verdict:</b> {book.verdict}</p>
+        ) : (
+          <p style="font-size:14.5px;line-height:1.55;color:#44505c;background:#f4f4f2;border:1px solid #d9d9d2;border-radius:12px;padding:14px 16px">
+            <b>Full price-check in the queue.</b> We've verified what this page shows (below) and nothing more — the remaining rows are marked “pending” rather than filled with guesses. Most queued titles are fully checked within 1–2 days of release.
+          </p>
+        )}
+
+        <table>
+          <tr><th>Way to get it</th><th>Cost</th><th>Wait / Keep?</th></tr>
+          <tr class="best">
+            <td><b>Free — Libby / Hoopla (library)</b></td>
+            <td>{book.free_route === 'none' ? 'Not available' : book.free_route ? 'Free' : 'Pending'}</td>
+            <td>{book.free_route === 'none' ? book.free_route_note : book.free_route ? (freeUrl ? <a href={freeUrl} style={linkStyle}>{book.free_route} →</a> : book.free_route) : 'Library availability is checked per title — never assumed'}</td>
+          </tr>
+          {kobo && (
+            <tr>
+              <td><b>{koboUrl ? <a href={koboUrl} rel="sponsored nofollow noopener" style={linkStyle}>Kobo →</a> : 'Kobo'}</b></td>
+              <td>${kobo.amount.toFixed(2)} {kobo.currency} <span class="sample">(checked {kobo.checked_date})</span></td>
+              <td>No wait · yours to keep. {kobo.note}</td>
+            </tr>
+          )}
+          {chirp ? (
+            <tr>
+              <td><b>{chirpUrl ? <a href={chirpUrl} rel="sponsored nofollow noopener" style={linkStyle}>Chirp deal →</a> : 'Chirp deal'}</b> (when on offer)</td>
+              <td>${chirp.amount.toFixed(2)} {chirp.currency} <span class="sample">(checked {chirp.checked_date})</span></td>
+              <td>No wait · yours to keep. {chirp.note}</td>
+            </tr>
+          ) : (
+            <tr>
+              <td><b>Chirp deal</b> (when on offer)</td>
+              <td>Pending</td>
+              <td>No wait · yours to keep</td>
+            </tr>
+          )}
+          <tr>
+            <td><b><a href={audibleUrl} rel="sponsored nofollow noopener" style={linkStyle}>Audible →</a></b></td>
+            <td>1 credit / check price</td>
+            <td>No wait · yours to keep</td>
+          </tr>
+          {libro ? (
+            <tr>
+              <td><b>{libroUrl ? <a href={libroUrl} rel="sponsored nofollow noopener" style={linkStyle}>Libro.fm →</a> : 'Libro.fm'}</b></td>
+              <td>${libro.amount.toFixed(2)} {libro.currency} <span class="sample">(checked {libro.checked_date})</span></td>
+              <td>No wait · yours, supports a bookstore. {libro.note}</td>
+            </tr>
+          ) : (
+            <tr>
+              <td><b>Libro.fm</b></td>
+              <td>Pending</td>
+              <td>No wait · yours, supports a bookstore</td>
+            </tr>
+          )}
+          <tr>
+            <td><b>Spotify Premium</b></td>
+            <td>{spotifyCell}</td>
+            <td>Stream while subscribed · included hours expire monthly</td>
+          </tr>
+        </table>
+        <p style="font-size:12.5px;color:#77808a;margin-top:8px">Audible cash prices are never hard-coded here: Amazon permits displayed prices only via its API with a timestamp, so this row is always “1 credit / check price”.</p>
+
+        {book.editions && (
+          <div style="margin-top:20px">
+            <h4 style="font-family:Georgia,serif;color:#1b2a4a;margin:0 0 8px">Editions — kept separate, never merged</h4>
+            {book.editions.map((e) => (
+              <div style="border:1px solid #e7e2d4;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff">
+                <b>{e.name}</b><br />
+                <NarrationBadge type={e.narration_type} narrator={e.narrator} />
+                {e.public_note && <p style="margin:6px 0 0;font-size:13px;color:#55606b;line-height:1.5">{e.public_note}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {book.public_note && (
+          <div style="margin-top:20px">
+            <h4 style="font-family:Georgia,serif;color:#1b2a4a;margin:0 0 6px">Listening note</h4>
+            <p style="font-size:13.5px;color:#55606b;line-height:1.55;margin:0">{book.public_note}</p>
+            {book.sources?.length > 0 && (
+              <p style="font-size:12px;color:#9aa3ad;margin-top:8px">Sources: {book.sources.join(' · ')}</p>
+            )}
+          </div>
+        )}
+
+        {!fullyChecked && (
+          <div style="margin-top:20px;background:#fff3df;border:1px solid #f0d39a;border-radius:12px;padding:14px 16px">
+            <b>Not fully checked yet — and we'd rather say so.</b>
+            <p style="font-size:13.5px;line-height:1.55;margin:6px 0 0;color:#44505c">This title is in our checking queue. When it's checked, this page gains dated prices for every store, the free-route answer, Spotify inclusion, and a one-line verdict. Until then: no invented numbers, ever.</p>
+          </div>
+        )}
+          </>
+        )}
+
+        {book.series && !book.hub && (
+          <div style="margin-top:22px;border-top:1px solid #e7e2d4;padding-top:14px">
+            <h4 style="font-family:Georgia,serif;color:#1b2a4a;margin:0 0 6px">The {book.series} series</h4>
+            <p style="font-size:13.5px;line-height:1.7;color:#44505c;margin:0">
+              {seriesHub && (<><a href={`/price-check/${seriesHub.slug}/`} style="font-weight:800;color:#a96f0d">Series overview — all {seriesBooks.length} books compared</a><br />{seriesHub.slug === 'harry-potter' && (<><a href={`/price-check/${seriesHub.slug}/#compare-narrations`} style="font-weight:800;color:#a96f0d">Dale, Fry, or full-cast? Compare the three narrations — ratings, costs, samples</a><br /></>)}</>)}
+              {seriesBooks.map((b, idx) => (
+                <>{idx > 0 && ' · '}{b.slug === book.slug ? (<b>Book {b.series_position}: {b.title}</b>) : (<a href={`/price-check/${b.slug}/`}>Book {b.series_position}: {b.title}</a>)}</>
+              ))}
+            </p>
+          </div>
+        )}
+
+      </section>
+
+    </div>
+
+    <BucketsRail />
+  </div>
+</BaseLayout>
