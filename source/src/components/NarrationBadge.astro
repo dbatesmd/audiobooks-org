@@ -1,0 +1,17 @@
+---
+// "Narrated by: Human / AI virtual voice" badge.
+// Rule: unknown narration is shown UNBADGED (we never guess), so this
+// component renders nothing for narration_type === 'unknown'.
+const { type, narrator } = Astro.props;
+---
+{type === 'human' && (
+  <span class="badge badge-human">🎙 Narrated by: Human{narrator ? ` — ${narrator}` : ''}</span>
+)}
+{type === 'ai' && (
+  <span class="badge badge-ai">🤖 Narrated by: AI virtual voice{narrator ? ` — ${narrator}` : ''}</span>
+)}
+<style>
+  .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 10px}
+  .badge-human{background:#e9f5ec;color:#166534;border:1px solid #b7dfc0}
+  .badge-ai{background:#f3e8ff;color:#6b21a8;border:1px solid #ddc7f5}
+</style>
