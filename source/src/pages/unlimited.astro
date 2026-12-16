@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+import platformsData from '../data/platforms.json';
+
+// Unlimited — the plan comparison. Platform data lives in
+// src/data/platforms.json: the seven platforms from the live site's
+// /paid-platforms.html plus Spotify on OUR verified facts (the live
+// site's Spotify free-tier claim was wrong and is not used anywhere).
+const platforms = platformsData.platforms;
+---
+<BaseLayout title="Unlimited Audiobook Plans Compared — Audiobooks.org" description="Every major paid audiobook platform compared side by side — all-you-can-listen catalogues, credit memberships, and Spotify's hours-based plan — pricing, catalog size, and what makes each one worth it.">
+  <div class="hero" style="background:#e9f5ec">
+    <div class="kicker" style="color:#166534">Unlimited</div>
+    <h1>Plans compared: listen all you want, three different ways.</h1>
+    <p>All-you-can-listen catalogues, credit memberships (one book a month, yours to keep), and Spotify's hours-based plan are not the same product. Here's every major platform side by side — pricing, catalog size, and what makes each one worth it.</p>
+  </div>
+
+  <div class="main">
+    <div class="news">
+      <p style="font-size:13px;color:#55606b;line-height:1.55;background:#f4f4f2;border:1px solid #d9d9d2;border-radius:10px;padding:10px 12px;margin:0 0 22px">
+        <b>Affiliate disclosure:</b> some links on this page earn us a small commission at no extra cost to you — it never changes the order we recommend in, and the free route is always shown on every <a href="/price-check/">price-check page</a>. Platform prices and catalog sizes below are each platform's published figures as carried on our platform pages, except Spotify's, which we verified directly (see its note).
+      </p>
+
+      <section class="block">
+        <div class="blockhead"><h3>At a glance</h3></div>
+        <table>
+          <tr><th>Platform</th><th>How it works</th><th>Price</th><th>Catalog</th></tr>
+          {platforms.map((p) => (
+            <tr>
+              <td><b>{p.name}</b><br /><span class="sample">{p.tag}</span></td>
+              <td>{p.model}</td>
+              <td>{p.price}</td>
+              <td>{p.catalog ?? '—'}</td>
+            </tr>
+          ))}
+        </table>
+      </section>
+
+      <section class="block">
+        <div class="blockhead"><h3>Platform by platform</h3></div>
+        {platforms.map((p) => (
+          <div class="headline">
+            <div class="date">{p.tag}</div>
+            <h5>{p.name} — {p.price}</h5>
+            <p>{p.pitch}</p>
+            <p style="margin-top:6px;font-size:12px;color:#9aa3ad">Catalog: {p.catalog ?? 'not published'} · {p.figures_note}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="block">
+        <div class="blockhead"><h3>The hours math (Spotify)</h3></div>
+        <p style="font-size:13.5px;color:#55606b;line-height:1.55;margin:0">
+          Spotify is the one plan priced in <b>hours</b>: Premium includes 15 hrs/month, and a book only costs the hours it actually runs — our price-check pages show each book's length against that allowance. A 30-hour epic takes two months of allowance (or a 10-hour top-up); a 7-hour novel fits inside one month with room to spare. Included hours expire monthly and never carry over, and the included hours are a Premium / Audiobooks Access benefit — <b>not</b> part of Spotify's free tier.
+        </p>
+      </section>
+    </div>
+
+    <BucketsRail />
+  </div>
+</BaseLayout>
