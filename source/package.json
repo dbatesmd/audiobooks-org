@@ -1,0 +1,1 @@
+{"dependencies":{"astro":"^5.13.0"},"name":"audiobooks-org","private":true,"scripts":{"prebuild":"node scripts/gen-sitemap.mjs","build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}
