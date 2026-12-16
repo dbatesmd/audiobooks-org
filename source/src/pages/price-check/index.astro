@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BucketsRail from '../../components/BucketsRail.astro';
+import NarrationBadge from '../../components/NarrationBadge.astro';
+import data from '../../data/books.json';
+const books = data.books;
+---
+<BaseLayout title="Price-checks — Audiobooks.org" description="Audiobook price-checks: every book we've checked across free library routes, stores and listening plans — plus the titles still in the checking queue.">
+  <div class="hero">
+    <div class="kicker">Price-checks</div>
+    <h1>Every book we've checked — and what's still in the queue.</h1>
+    <p>One page per book, at its own URL, with pricing rendered on the page. If a title isn't fully checked, its page says so honestly instead of inventing numbers.</p>
+  </div>
+  <div class="main">
+    <div class="news">
+      <section class="block">
+        <div class="blockhead"><h3>All titles</h3></div>
+        {books.map((b) => (
+          <div class="headline">
+            {b.release_date && (<div class="date">Out {b.release_date}</div>)}
+            <h5><a href={`/price-check/${b.slug}/`}>{b.title}</a></h5>
+            <p>{b.author} · <NarrationBadge type={b.narration_type} narrator={b.narrator} /></p>
+          </div>
+        ))}
+      </section>
+    </div>
+    <BucketsRail />
+  </div>
+</BaseLayout>
