@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+import data from '../data/books.json';
+import freeSources from '../data/free-sources.json';
+// Free Books landing page — design C voice (Free-first, Libby-led) inside
+// the A chrome/rail. Stub: structure and voice set, title cards fill in
+// from books.json records that carry a verified free_route.
+const freeVerified = data.books.filter((b) => b.free_route && b.free_route !== 'none');
+// Verified Free is a tour of the sources, not a pile of titles from one
+// catalogue: ONE featured title per source (Douglas's rule, 2026-10-28).
+// Every source here is free end to end — Project Gutenberg audio, for
+// instance, is all public-domain — so each pick links out to the source's
+// whole free catalogue as well as to the title's own price-check page.
+const sourceBrowse = {
+  'Hoopla': 'https://www.hoopladigital.com',
+  'Internet Archive': 'https://archive.org/details/audio_bookspoetry',
+  'LibriVox': 'https://librivox.org',
+};
+const seenSource = new Set();
+const freeFeatured = freeVerified.filter((b) => {
+  const s = b.free_source || 'Other';
+  if (seenSource.has(s)) return false;
+  seenSource.add(s);
+  return true;
+});
+---
+<BaseLayout title="Free Audiobooks — Audiobooks.org" description="Free audiobooks that are actually free: Libby, Hoopla and a directory of legal free sources, plus the titles we've verified free right now.">
+  <div class="hero" style="background:#eaf4ff">
+    <div class="kicker" style="color:#1d4ed8">Free first. Always.</div>
+    <h1>Great audiobooks, $0. Start with your library card.</h1>
+    <p>The best price in audiobooks is free — and it's legal, instant to set up, and bigger than most people realise. Libby and Hoopla lend you the same audiobooks the stores sell. The one honest trade-off: popular titles can have a hold queue. We'll show you how to work it.</p>
+  </div>
+
+  <div class="main">
+    <div class="news">
+      <section class="block">
+        <div class="blockhead"><h3>Start here: free in 10 minutes</h3></div>
+        <div class="releases">
+          <div class="rel"><div class="body"><div class="sample">Step 1</div><h5>Get a library card</h5><p>Your local library card is the key. No card? Many libraries issue a digital card online in minutes.</p></div></div>
+          <div class="rel"><div class="body"><div class="sample">Step 2</div><h5>Install Libby (and Hoopla)</h5><p>Libby is the main library app; Hoopla is the no-waitlist one — if your library offers it, some big releases are free from day one.</p></div></div>
+          <div class="rel"><div class="body"><div class="sample">Step 3</div><h5>Place holds early, listen free</h5><p>New releases get queues. Our new-release pages flag the free route and the wait, so you can decide: wait free, or grab a cheap copy instead.</p></div></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="blockhead"><h3>Verified free right now</h3></div>
+        <p style="font-size:13.5px;color:#55606b;line-height:1.55;margin:0 0 6px">One featured title per source — because every source below is free end to end (Project Gutenberg audio is all public-domain, for example), the pick is just a doorway: each card also links to that source's whole free catalogue.</p>
+        {freeFeatured.length === 0 && <p style="font-size:13.5px;color:#55606b">Free routes are verified per title at check time — the first verified titles land here as the launch checks complete.</p>}
+        {freeFeatured.map((b) => (
+          <div class="headline">
+            <div class="date">{b.free_source} · free route verified{b.checked_date ? ` · checked ${b.checked_date}` : ''}</div>
+            <h5><a href={`/price-check/${b.slug}/`}>{b.title}</a></h5>
+            <p>{b.free_route}</p>
+            {sourceBrowse[b.free_source] && (
+              <p style="margin-top:4px;font-size:12.5px"><a href={sourceBrowse[b.free_source]} rel="nofollow">Browse all free audiobooks at {b.free_source} →</a></p>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <section class="block">
+        <div class="blockhead"><h3>The free sources directory</h3></div>
+        <p style="font-size:13.5px;color:#55606b;line-height:1.55;margin:0 0 6px">Every source below is legal and free — no trial, no credit card. Per-source counts are each source's own published figures.</p>
+        {freeSources.groups.map((g) => (
+          <div style="margin-top:18px">
+            <h4 style="font-family:Georgia,serif;color:#1b2a4a;margin:0 0 2px;font-size:19px">{g.name}</h4>
+            <p style="font-size:13px;color:#77808a;margin:0 0 10px">{g.subtitle}</p>
+            {g.reach_note && (
+              <p style="font-size:12.5px;color:#77808a;line-height:1.5;margin:0 0 10px">{g.reach_note}</p>
+            )}
+            {g.sources.length === 0 && g.note && (
+              <p style="font-size:13.5px;color:#55606b;line-height:1.55;margin:0">{g.note}</p>
+            )}
+            {g.sources.map((s) => (
+              <div class="headline">
+                <div class="date">{s.detail}</div>
+                <h5>{s.name}</h5>
+                <p>{s.description}</p>
+                {s.reach && (
+                  <p style="margin-top:4px;font-size:12.5px;color:#44505c"><b>Reach:</b> {s.reach}</p>
+                )}
+                <p style="margin-top:4px;font-size:12.5px"><a href={`https://${s.link_domain}`} rel="nofollow">Visit {s.link_domain} →</a></p>
+              </div>
+            ))}
+          </div>
+        ))}
+        <p style="font-size:13.5px;color:#44505c;line-height:1.55;background:#eaf4ff;border:1px solid #b9d6fb;border-radius:10px;padding:10px 12px;margin:18px 0 0"><b>💡 Pro tip:</b> {freeSources.pro_tip}</p>
+      </section>
+
+    </div>
+
+    <BucketsRail />
+  </div>
+</BaseLayout>
