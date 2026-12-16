@@ -635,7 +635,8 @@ def build_html(data):
     <header class="nav">
       <a class="logo" href="/">Audiobooks<em>.org</em></a>
       <nav class="links">
-        <a href="/">News</a>
+        <a href="/news/">News</a>
+        <a href="/deals/">Deals</a>
         <a class="hot" href="/bestsellers/">Bestsellers</a>
         <a href="/free-books/">Free</a>
         <a href="/price-check/">Cheap</a>

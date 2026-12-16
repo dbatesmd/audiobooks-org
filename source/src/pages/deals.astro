@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+import DealsList from '../components/DealsList.astro';
+---
+<BaseLayout title="Audiobook Deals This Week — Checked and Dated — Audiobooks.org" description="Current audiobook deals from Audible, Chirp, Libro.fm and more: every deal checked, dated, and removed the day it ends.">
+  <section class="hero">
+    <div class="kicker">Deals</div>
+    <h1>Audiobook deals this week</h1>
+    <p>Sales, $1 titles and membership offers, checked against the store's own terms. Every deal shows when we checked it and when it ends, and it comes off this page the day it expires.</p>
+  </section>
+  <div class="main">
+    <div class="news">
+      <section class="block">
+        <div class="blockhead"><h3>On now</h3><span style="font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap">Soonest ending first</span></div>
+        <DealsList detail={true} />
+      </section>
+      <section class="block">
+        <div class="blockhead"><h3>How we pick deals</h3></div>
+        <p style="font-size:14.5px;line-height:1.6;color:#3f4a56;margin:0">We list a deal only after confirming it on the store's page or in a dated report that quotes the store's terms. Membership offers say who qualifies and what they renew at. Open-ended sales are re-checked or removed within ten days. Some links earn us a commission; it never decides what makes the list.</p>
+      </section>
+    </div>
+    <BucketsRail />
+  </div>
+</BaseLayout>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BucketsRail from '../components/BucketsRail.astro';
 import data from '../data/books.json';
 import chartsData from '../data/charts.json';
+import DealsList from '../components/DealsList.astro';
 
 const books = data.books;
 const searchEntries = books.flatMap((b) => [{ label: b.title, slug: b.slug }, ...((b.search_aliases || []).map((a) => ({ label: a, slug: b.slug })))]);
@@ -37,6 +38,11 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
 
   <div class="main">
     <div class="news">
+
+      <section class="block">
+        <div class="blockhead"><h3>Deals this week</h3><a href="/deals/">All deals →</a></div>
+        <DealsList limit={4} />
+      </section>
 
       <section class="block">
         <div class="blockhead"><h3>Newest audiobooks</h3><a href="/price-check/">All price-checks →</a></div>

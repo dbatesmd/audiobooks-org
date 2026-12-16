@@ -3,6 +3,7 @@ import NarrationSwitch from '../components/NarrationSwitch.astro';
 const { title = 'Audiobooks.org', description = 'Three honest ways to listen — free, cheap, or unlimited — plus the newest audiobooks and checked prices.' } = Astro.props;
 const path = Astro.url.pathname;
 const section = path === '/' ? 'news'
+  : path.startsWith('/deals') ? 'deals'
   : path.startsWith('/bestsellers') ? 'bestsellers'
   : path.startsWith('/free-books') ? 'free'
   : path.startsWith('/price-check') ? 'cheap'
@@ -33,6 +34,7 @@ const cls = (s) => section === s ? 'hot' : undefined;
       <a class="logo" href="/">Audiobooks<em>.org</em></a>
       <nav class="links">
         <a class={cls('news')} href="/news/">News</a>
+        <a class={cls('deals')} href="/deals/">Deals</a>
         <a class={cls('bestsellers')} href="/bestsellers/">Bestsellers</a>
         <a class={cls('free')} href="/free-books/">Free</a>
         <a class={cls('cheap')} href="/price-check/">Cheap</a>
