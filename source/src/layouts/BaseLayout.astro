@@ -1,0 +1,105 @@
+---
+import NarrationSwitch from '../components/NarrationSwitch.astro';
+const { title = 'Audiobooks.org', description = 'Three honest ways to listen — free, cheap, or unlimited — plus the newest audiobooks and checked prices.' } = Astro.props;
+const path = Astro.url.pathname;
+const section = path === '/' ? 'news'
+  : path.startsWith('/bestsellers') ? 'bestsellers'
+  : path.startsWith('/free-books') ? 'free'
+  : path.startsWith('/price-check') ? 'cheap'
+  : path.startsWith('/unlimited') ? 'unlimited'
+  : path.startsWith('/ai-audiobooks') ? 'ai'
+  : '';
+const cls = (s) => section === s ? 'hot' : undefined;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <!-- Google tag (gtag.js) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-Y5MZPXSL29"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y5MZPXSL29');
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <a class="logo" href="/">Audiobooks<em>.org</em></a>
+      <nav class="links">
+        <a class={cls('news')} href="/news/">News</a>
+        <a class={cls('bestsellers')} href="/bestsellers/">Bestsellers</a>
+        <a class={cls('free')} href="/free-books/">Free</a>
+        <a class={cls('cheap')} href="/price-check/">Cheap</a>
+        <a class={cls('unlimited')} href="/unlimited/">Unlimited</a>
+        <a class={cls('ai')} href="/ai-audiobooks/">AI in Audiobooks</a>
+      </nav>
+    </header>
+
+    <NarrationSwitch />
+
+    <div class="ticker"><b>Latest</b><span><slot name="ticker"><a href="/price-check/a-court-of-splintered-harmony/">Out now: ACOTAR 6 — the standard edition is free on Hoopla →</a></slot></span></div>
+
+    <slot />
+
+    <footer>
+      Independent and reader-supported: we may earn a commission from Audible, Libro.fm, or Chirp links — it never changes which option we recommend first, and the free route is always shown. Prices are checked and dated; if a price is past its freshness window we hide the number rather than show a stale one.
+    </footer>
+  </div>
+
+<style is:global>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef0f3;color:#17202a;margin:0}
+  .page{max-width:1220px;margin:0 auto;background:#fffdf8;box-shadow:0 12px 34px rgba(0,0,0,.10);border:1px solid #e7e0cf;min-height:100vh}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid #eee6d2;background:#fff}
+  .logo{font-weight:900;font-size:22px;color:#1b2a4a;text-decoration:none}
+  .logo em{color:#c47b12;font-style:normal}
+  .links{font-size:13.5px;font-weight:700}
+  .links a{margin-left:16px;color:#46505c;text-decoration:none}
+  .links a.hot{color:#a11;border-bottom:2px solid #c0392b;padding-bottom:2px}
+  .ticker{background:#1b2a4a;color:#eef2f7;padding:9px 28px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+  .ticker b{color:#f5b942;letter-spacing:.08em;font-size:11px;text-transform:uppercase;padding-top:2px}
+  .ticker a{color:inherit;text-decoration:none}
+  .ticker a:hover{text-decoration:underline}
+  .hero{padding:32px 28px 24px;background:#fdf6e9;border-bottom:1px solid #eee6d2}
+  .kicker{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#a96f0d}
+  .hero h1,.hero h2{font-family:Georgia,serif;font-size:38px;line-height:1.05;margin:8px 0 10px;color:#1b2a4a;max-width:780px}
+  .hero p{font-size:16px;line-height:1.55;color:#3f4a56;max-width:720px;margin:0}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;align-items:start}
+  .news{padding:24px 28px;border-right:1px solid #eee6d2}
+  .block{margin-bottom:30px}.block:last-child{margin-bottom:6px}
+  .blockhead{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:2.5px solid #1b2a4a;padding-bottom:8px;margin-bottom:14px}
+  .blockhead h3{font-family:Georgia,serif;font-size:25px;color:#1b2a4a;margin:0}
+  .blockhead a{font-size:13px;font-weight:800;color:#a96f0d;text-decoration:none;white-space:nowrap}
+  .releases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .rel{border:1px solid #e7e2d4;border-radius:14px;overflow:hidden;background:#fff}
+  .cover{height:92px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-family:Georgia,serif;font-size:15px;line-height:1.2}
+  .rel .body{padding:12px}
+  .rel h5{margin:0 0 4px;font-size:14.5px;color:#1b2a4a}
+  .rel h5 a{color:inherit;text-decoration:none}
+  .rel p{margin:0;font-size:12.5px;color:#66707c;line-height:1.45}
+  .sample{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#9aa3ad}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 11px;border-bottom:1px solid #e9e6da;text-align:left;vertical-align:top}
+  th{background:#1b2a4a;color:#fff;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+  .best{background:#fff8e6;font-weight:700}
+  .headline{padding:12px 0;border-bottom:1px solid #eee6d2}.headline:last-child{border-bottom:0}
+  .headline .date{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a96f0d}
+  .headline h5{margin:3px 0 4px;font-size:16.5px;color:#1b2a4a}
+  .headline h5 a{color:inherit}
+  .headline p{margin:0;font-size:13.5px;color:#55606b;line-height:1.5}
+  footer{padding:26px 28px 22px;background:#1b2a4a;color:#cbd5e1;font-size:12.5px;line-height:1.6}
+  @media(max-width:900px){
+    .main{grid-template-columns:1fr}
+    .news{border-right:0}
+    .releases{grid-template-columns:1fr}
+    .links{display:none}
+  }
+</style>
+</body>
+</html>
