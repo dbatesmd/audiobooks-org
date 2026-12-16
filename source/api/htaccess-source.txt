@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteRule ^log-query$ log-query.php [L]
+RewriteRule ^export$    export.php    [L]
+# config.php / config.sample.php / common.php / schema.sql are code and
+# data definitions, never web output:
+<FilesMatch "^(config|common)\.php$|^config\.sample\.php$|\.sql$|\.md$">
+  Require all denied
+</FilesMatch>
