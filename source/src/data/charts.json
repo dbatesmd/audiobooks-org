@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2026-12-16"
+      "updated": "2026-12-17"
     },
     {
       "ai_narrated": false,
@@ -138,7 +138,7 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2026-12-16"
+      "updated": "2026-12-17"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2026-12-16"
+      "updated": "2026-12-17"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2026-12-16"
+      "updated": "2026-12-17"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2026-12-16",
+  "snapshot_date": "2026-12-17",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
