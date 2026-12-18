@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2026-12-17"
+      "updated": "2026-12-18"
     },
     {
       "ai_narrated": false,
@@ -138,56 +138,56 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2026-12-17"
+      "updated": "2026-12-18"
     },
     {
       "ai_narrated": false,
       "entries": [
         {
           "rank": 1,
-          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
-          "author": "Matt Dinniman",
-          "runtime": null
-        },
-        {
-          "rank": 2,
           "title": "The Calamity Club: A Novel",
           "author": "Kathryn Stockett",
           "runtime": null
         },
         {
-          "rank": 3,
-          "title": "It's Not Her",
-          "author": "Mary Kubica",
+          "rank": 2,
+          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
+          "author": "Matt Dinniman",
           "runtime": null
         },
         {
-          "rank": 4,
+          "rank": 3,
           "title": "Red Rising (Red Rising)",
           "author": "Pierce Brown",
           "runtime": null
         },
         {
+          "rank": 4,
+          "title": "Whistler",
+          "author": "Ann Patchett",
+          "runtime": null
+        },
+        {
           "rank": 5,
-          "title": "The Gate of the Feral Gods: Dungeon Crawler Carl, Book 4 (Unabridged)",
-          "author": "Matt Dinniman",
+          "title": "Haunting Adeline: Cat and Mouse Duet, Book 1 (Unabridged)",
+          "author": "H. D. Carlton",
           "runtime": null
         },
         {
           "rank": 6,
-          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
-          "author": "Matt Dinniman",
-          "runtime": null
-        },
-        {
-          "rank": 7,
           "title": "The 48 Laws of Power",
           "author": "Robert Greene",
           "runtime": null
         },
         {
+          "rank": 7,
+          "title": "Mad Mabel",
+          "author": "Sally Hepworth",
+          "runtime": null
+        },
+        {
           "rank": 8,
-          "title": "The Dungeon Anarchist's Cookbook: Dungeon Crawler Carl, Book 3 (Unabridged)",
+          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
           "author": "Matt Dinniman",
           "runtime": null
         },
@@ -199,8 +199,8 @@
         },
         {
           "rank": 10,
-          "title": "Mad Mabel",
-          "author": "Sally Hepworth",
+          "title": "The Great Alone",
+          "author": "Kristin Hannah",
           "runtime": null
         }
       ],
@@ -208,7 +208,7 @@
       "id": "audible-popvortex",
       "name": "PopVortex (Apple)",
       "source": "Apple iTunes audiobook chart via PopVortex",
-      "updated": "2026-12-16"
+      "updated": "2026-12-18"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2026-12-17"
+      "updated": "2026-12-18"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2026-12-17"
+      "updated": "2026-12-18"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2026-12-17",
+  "snapshot_date": "2026-12-18",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
