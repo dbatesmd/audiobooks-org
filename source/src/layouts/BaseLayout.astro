@@ -1,7 +1,13 @@
 ---
 import NarrationSwitch from '../components/NarrationSwitch.astro';
+import { activeDeals } from '../lib/deals.js';
 const { title = 'Audiobooks.org', description = 'Three honest ways to listen — free, cheap, or unlimited — plus the newest audiobooks and checked prices.' } = Astro.props;
 const path = Astro.url.pathname;
+// If the "Latest" banner promotes a deal, put that deal's id from deals.json here.
+// The banner is then hidden at build once the deal ends or is removed, so it never
+// points to an expired deal. Set to null for a banner that is not about a deal.
+const tickerDealId = 'spotify-premium-3-months-free-2026';
+const showTicker = Astro.slots.has('ticker') || !tickerDealId || activeDeals().some((d) => d.id === tickerDealId);
 const section = path === '/' ? 'news'
   : path.startsWith('/deals') ? 'deals'
   : path.startsWith('/bestsellers') ? 'bestsellers'
@@ -45,7 +51,7 @@ const cls = (s) => section === s ? 'hot' : undefined;
 
     <NarrationSwitch />
 
-    <div class="ticker"><b>Latest</b><span><slot name="ticker"><a href="/deals/">Spotify Premium: 3 months for $0 for first-time users, with 15 audiobook hours a month. Ends Dec 31 →</a></slot></span></div>
+    {showTicker && (<div class="ticker"><b>Latest</b><span><slot name="ticker"><a href="/deals/">Spotify Premium: 3 months for $0 for first-time users, with 15 audiobook hours a month. Ends Dec 31 →</a></slot></span></div>)}
 
     <slot />
 
