@@ -5,15 +5,29 @@
       "id": "audible-standard-holiday-2026",
       "kind": "plan",
       "store": "Audible",
-      "headline": "Audible Standard: 3 months at $0.99/month, plus a $20 Audible credit",
-      "price": "$0.99/mo for 3 months",
+      "headline": "Audible Standard: 4 months at $0.99/month, plus a $20 Audible bonus",
+      "price": "$0.99/mo for 4 months",
       "was": "$8.99/mo",
-      "who": "New members only (not current members or trialists)",
-      "detail": "Pick one audiobook a month from the full catalogue; $2.97 total for three months. The $20 bonus is for cash purchases and expires Jan 31, 2027. Renews at $8.99/month unless you cancel.",
-      "ends": "2026-12-28",
-      "checked_date": "2026-12-15",
-      "url": "https://www.audible.com/?tag=audiobooksorg",
-      "source": "NBC Select, Dec 9, 2026 (offer terms quoted from Audible)"
+      "who": "New members only (not current members or trialists; excludes anyone who took more than two Audible promotions in the last 14 months)",
+      "detail": "Pick one audiobook a month from the full catalogue; $3.96 total for four months. The $20 bonus is for audio purchases on Audible.com and expires Jan 31, 2027. Renews at $8.99/month unless you cancel.",
+      "ends": "2027-01-03",
+      "checked_date": "2026-12-18",
+      "url": "https://www.audible.com/ep/holiday-offer?tag=audiobooksorg",
+      "source": "Audible holiday offer page and terms, checked 2026-12-18"
+    },
+    {
+      "id": "spotify-premium-3-months-free-2026",
+      "kind": "plan",
+      "store": "Spotify",
+      "headline": "Spotify Premium: 3 months for $0, with 15 audiobook hours a month",
+      "price": "$0 for 3 months",
+      "was": "$12.99/mo",
+      "who": "US listeners who have never tried Premium",
+      "detail": "Premium Individual includes 15 hours a month of listening from Spotify's audiobook subscriber catalogue, plus ad-free music. Renews at $12.99/month unless you cancel.",
+      "ends": "2026-12-31",
+      "checked_date": "2026-12-18",
+      "url": "https://www.spotify.com/us/subscriptions2/",
+      "source": "Spotify US plans page, checked 2026-12-18"
     },
     {
       "id": "chirp-dollar-deals",
@@ -21,13 +35,13 @@
       "store": "Chirp",
       "headline": "Chirp Dollar Deals: audiobooks for $0.99, no subscription",
       "price": "$0.99 each",
-      "was": "$10–$25",
+      "was": "$10 to $25",
       "who": "Anyone (free Chirp account)",
-      "detail": "A rotating list, refreshed daily; most titles run 3 to 5 days. Examples on Dec 15: Stalingrad by Rupert Matthews ($17.99 → $0.99) and Off-Target by D. J. Maughan ($10.99 → $0.99). Yours to keep.",
+      "detail": "A rotating list of audiobooks at $0.99 each, refreshed daily; most titles run 3 to 5 days. Yours to keep.",
       "ends": null,
-      "checked_date": "2026-12-15",
+      "checked_date": "2026-12-18",
       "url": "https://www.chirpbooks.com/audiobook-lists/chirp-dollar-deals",
-      "source": "Chirp Dollar Deals page, updated 12/15/2026"
+      "source": "Chirp Dollar Deals page, updated 12/18/2026"
     },
     {
       "id": "librofm-credit-bundles-10",
@@ -37,11 +51,11 @@
       "price": "10% off",
       "was": null,
       "who": "Anyone; bundles can be gifted",
-      "detail": "Prepaid audiobook credits at a discount, and every purchase supports an independent bookstore you choose. Libro.fm says limited time; no end date stated.",
+      "detail": "Prepaid audiobook credits at a discount, and every purchase supports an independent bookstore you choose. Buy any bundle through the end of the year and you also pick one of eight seasonal audiobooks for yourself.",
       "ends": null,
-      "checked_date": "2026-12-15",
-      "url": "https://libro.fm/sale/all",
-      "source": "Libro.fm sale page banner"
+      "checked_date": "2026-12-18",
+      "url": "https://libro.fm/gift",
+      "source": "Libro.fm gift page banner; AudiobookAddicts deals list (Dec 2026) lists the 24-credit bundle at 10% off until Jan 4, 2027"
     }
   ]
 }
