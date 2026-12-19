@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2026-12-18"
+      "updated": "2026-12-19"
     },
     {
       "ai_narrated": false,
@@ -138,7 +138,7 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2026-12-18"
+      "updated": "2026-12-19"
     },
     {
       "ai_narrated": false,
@@ -163,14 +163,14 @@
         },
         {
           "rank": 4,
-          "title": "Whistler",
-          "author": "Ann Patchett",
+          "title": "Haunting Adeline: Cat and Mouse Duet, Book 1 (Unabridged)",
+          "author": "H. D. Carlton",
           "runtime": null
         },
         {
           "rank": 5,
-          "title": "Haunting Adeline: Cat and Mouse Duet, Book 1 (Unabridged)",
-          "author": "H. D. Carlton",
+          "title": "Mad Mabel",
+          "author": "Sally Hepworth",
           "runtime": null
         },
         {
@@ -181,26 +181,26 @@
         },
         {
           "rank": 7,
-          "title": "Mad Mabel",
-          "author": "Sally Hepworth",
-          "runtime": null
-        },
-        {
-          "rank": 8,
           "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
           "author": "Matt Dinniman",
           "runtime": null
         },
         {
-          "rank": 9,
+          "rank": 8,
           "title": "Theo of Golden (Unabridged)",
           "author": "Allen Levi",
           "runtime": null
         },
         {
+          "rank": 9,
+          "title": "The Dungeon Anarchist's Cookbook: Dungeon Crawler Carl, Book 3 (Unabridged)",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
           "rank": 10,
-          "title": "The Great Alone",
-          "author": "Kristin Hannah",
+          "title": "The Secret History: A Novel (Unabridged)",
+          "author": "Donna Tartt",
           "runtime": null
         }
       ],
@@ -208,7 +208,7 @@
       "id": "audible-popvortex",
       "name": "PopVortex (Apple)",
       "source": "Apple iTunes audiobook chart via PopVortex",
-      "updated": "2026-12-18"
+      "updated": "2026-12-19"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2026-12-18"
+      "updated": "2026-12-19"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2026-12-18"
+      "updated": "2026-12-19"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2026-12-18",
+  "snapshot_date": "2026-12-19",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
