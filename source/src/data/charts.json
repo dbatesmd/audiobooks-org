@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2026-12-20"
+      "updated": "2026-12-21"
     },
     {
       "ai_narrated": false,
@@ -138,21 +138,21 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2026-12-20"
+      "updated": "2026-12-21"
     },
     {
       "ai_narrated": false,
       "entries": [
         {
           "rank": 1,
-          "title": "The Calamity Club: A Novel",
-          "author": "Kathryn Stockett",
+          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
+          "author": "Matt Dinniman",
           "runtime": null
         },
         {
           "rank": 2,
-          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
-          "author": "Matt Dinniman",
+          "title": "The Calamity Club: A Novel",
+          "author": "Kathryn Stockett",
           "runtime": null
         },
         {
@@ -181,26 +181,26 @@
         },
         {
           "rank": 7,
-          "title": "Theo of Golden (Unabridged)",
-          "author": "Allen Levi",
+          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
+          "author": "Matt Dinniman",
           "runtime": null
         },
         {
           "rank": 8,
-          "title": "Haunting Adeline: Cat and Mouse Duet, Book 1 (Unabridged)",
-          "author": "H. D. Carlton",
-          "runtime": null
-        },
-        {
-          "rank": 9,
           "title": "The Great Alone",
           "author": "Kristin Hannah",
           "runtime": null
         },
         {
+          "rank": 9,
+          "title": "The AGI Chronicles",
+          "author": "Kevin Roose",
+          "runtime": null
+        },
+        {
           "rank": 10,
-          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
-          "author": "Matt Dinniman",
+          "title": "Haunting Adeline: Cat and Mouse Duet, Book 1 (Unabridged)",
+          "author": "H. D. Carlton",
           "runtime": null
         }
       ],
@@ -208,7 +208,7 @@
       "id": "audible-popvortex",
       "name": "PopVortex (Apple)",
       "source": "Apple iTunes audiobook chart via PopVortex",
-      "updated": "2026-12-20"
+      "updated": "2026-12-21"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2026-12-20"
+      "updated": "2026-12-21"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2026-12-20"
+      "updated": "2026-12-21"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2026-12-20",
+  "snapshot_date": "2026-12-21",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
