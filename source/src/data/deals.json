@@ -11,9 +11,9 @@
       "who": "New members only (not current members or trialists; excludes anyone who took more than two Audible promotions in the last 14 months)",
       "detail": "Pick one audiobook a month from the full catalogue; $3.96 total for four months. The $20 bonus is for audio purchases on Audible.com and expires Jan 31, 2027. Renews at $8.99/month unless you cancel.",
       "ends": "2027-01-03",
-      "checked_date": "2026-12-18",
+      "checked_date": "2026-12-21",
       "url": "https://www.audible.com/ep/holiday-offer?tag=audiobooksorg",
-      "source": "Audible holiday offer page and terms, checked 2026-12-18"
+      "source": "Audible deals page banner ($0.99/mo for 4 months + $20 bonus, $8.99/mo after), checked 2026-12-21; end date and eligibility per Audible terms as quoted by AudiobookAddicts (updated 2026-12-19): https://audiobookaddicts.com/best-audiobook-deals/"
     },
     {
       "id": "spotify-premium-3-months-free-2026",
@@ -25,23 +25,23 @@
       "who": "US listeners who have never tried Premium",
       "detail": "Premium Individual includes 15 hours a month of listening from Spotify's audiobook subscriber catalogue, plus ad-free music. Renews at $12.99/month unless you cancel.",
       "ends": "2026-12-31",
-      "checked_date": "2026-12-18",
-      "url": "https://www.spotify.com/us/subscriptions2/",
-      "source": "Spotify US plans page, checked 2026-12-18"
+      "checked_date": "2026-12-21",
+      "url": "https://www.spotify.com/us/premium/",
+      "source": "Spotify US Premium terms as quoted by Trending.fm (updated 2026-12-07, https://trending.fm/blog/spotify-black-friday-deal-2026/) and Fresh Calendars (updated 2026-12-05): $0 for 3 months, then $12.99/mo, ends Dec 31, 2026"
     },
     {
       "id": "chirp-dollar-deals",
       "kind": "store-sale",
       "store": "Chirp",
-      "headline": "Chirp Dollar Deals: audiobooks for $0.99, no subscription",
-      "price": "$0.99 each",
+      "headline": "Chirp Dollar Deals: audiobooks for about $1 each, no subscription",
+      "price": "about $1 each",
       "was": "$10 to $25",
       "who": "Anyone (free Chirp account)",
       "detail": "A rotating list of audiobooks at $0.99 each, refreshed daily; most titles run 3 to 5 days. Yours to keep.",
       "ends": null,
-      "checked_date": "2026-12-18",
+      "checked_date": "2026-12-21",
       "url": "https://www.chirpbooks.com/audiobook-lists/chirp-dollar-deals",
-      "source": "Chirp Dollar Deals page, updated 12/18/2026"
+      "source": "Chirp Dollar Deals page, updated 12/21/2026"
     },
     {
       "id": "librofm-credit-bundles-10",
@@ -53,9 +53,23 @@
       "who": "Anyone; bundles can be gifted",
       "detail": "Prepaid audiobook credits at a discount, and every purchase supports an independent bookstore you choose. Buy any bundle through the end of the year and you also pick one of eight seasonal audiobooks for yourself.",
       "ends": null,
-      "checked_date": "2026-12-18",
+      "checked_date": "2026-12-21",
       "url": "https://libro.fm/gift",
-      "source": "Libro.fm gift page banner; AudiobookAddicts deals list (Dec 2026) lists the 24-credit bundle at 10% off until Jan 4, 2027"
+      "source": "Libro.fm gift page banner ('Get 10% off credit bundles'); AudiobookAddicts deals list (updated 2026-12-19) lists the 24-credit bundle at 10% off until Jan 4, 2027"
+    },
+    {
+      "id": "audiobooks-com-30-day-trial",
+      "kind": "plan",
+      "store": "Audiobooks.com",
+      "headline": "Audiobooks.com: 30-day free trial with 3 audiobooks",
+      "price": "$0 for 30 days",
+      "was": "$14.95/mo",
+      "who": "New members only",
+      "detail": "The trial includes one premium audiobook of your choice plus two bonus VIP Rewards audiobooks. Renews at $14.95/month unless you cancel before the 30 days end.",
+      "ends": null,
+      "checked_date": "2026-12-21",
+      "url": "https://www.audiobooks.com/pricing",
+      "source": "Audiobooks.com pricing page, checked 2026-12-21; also listed by AudiobookAddicts (updated 2026-12-19)"
     }
   ]
 }
