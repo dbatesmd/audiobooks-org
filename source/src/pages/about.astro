@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BucketsRail from '../components/BucketsRail.astro';
+---
+<BaseLayout title="About Audiobooks.org" description="Audiobooks.org has helped listeners since 2000: free public domain audiobooks then, and today the best deals, free options and honest information on AI narration.">
+  <section class="hero">
+    <div class="kicker">About</div>
+    <h1>About Audiobooks.org</h1>
+    <p>Helping audiobook listeners since 2000.</p>
+  </section>
+  <div class="main">
+    <div class="news about">
+      <section class="block">
+        <div class="blockhead"><h3>Our story</h3></div>
+        <p>Audiobooks.org started in 2000, offering free public domain audiobooks and providing millions of downloads at no cost. After a change in Google rankings, the site went dormant. It has recently been resurrected, again designed to benefit audiobook listeners: the best deals, free options, and important information about AI narration for consumers and publishers.</p>
+      </section>
+      <section class="block" id="privacy">
+        <div class="blockhead"><h3>Privacy and how the site is supported</h3></div>
+        <p>Audiobooks.org never asks for your email address or a password, and we don't sell or share anything about you. We use Google Analytics to count visits.</p>
+        <p>The site is supported by affiliate links to stores: if you buy through one, Audiobooks.org earns a small commission at no cost to you. Using them is the easiest way to support the site, and it never changes which option we recommend first.</p>
+      </section>
+      <section class="block" id="domain">
+        <div class="blockhead"><h3>Domain inquiries</h3></div>
+        <p>Interested in owning Audiobooks.org? Drop an email to <a href="mailto:dbates@joopa.com?subject=Audiobooks.org%20domain%20inquiry">dbates@joopa.com</a>.</p>
+      </section>
+    </div>
+    <BucketsRail />
+  </div>
+</BaseLayout>
+<style>
+  .about p{font-size:15px;line-height:1.65;color:#2f3a46;margin:0 0 12px;max-width:62ch}
+  .about a{color:#a96f0d;font-weight:700}
+</style>

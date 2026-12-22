@@ -22,6 +22,7 @@ const routes = [
   '/gift-guide/',
   '/news/',
   '/deals/',
+  '/about/',
   '/price-check/',
   ...slugs.map((s) => `/price-check/${s}/`),
 ];
