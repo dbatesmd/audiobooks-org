@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BucketsRail from '../components/BucketsRail.astro';
-// News column is plain HTML, edited directly in src/content-html/news.html
-// (ported 2026-12-15 from the live page; Muse's export lacked this page).
-import newsHtml from '../content-html/news.html?raw';
+// News content lives in src/data/news.json (ported 2026-12-15 from the live page).
+import { sections } from '../lib/news.js';
 ---
 <BaseLayout title="Audiobook News — New Releases, Free Listening, Deals & More — Audiobooks.org" description="New releases, free listening, deals and narrators — checked, dated, and written for listeners.">
   <section class="hero">
@@ -12,7 +11,20 @@ import newsHtml from '../content-html/news.html?raw';
     <p>New releases, free listening, deals and narrators — checked, dated, and written for listeners.</p>
   </section>
   <div class="main">
-    <div class="news"><Fragment set:html={newsHtml} /></div>
+    <div class="news">
+      {sections.map((sec) => (
+        <section class="block">
+          <div class="blockhead"><h3>{sec.title}</h3>{sec.aside_html && <Fragment set:html={sec.aside_html} />}</div>
+          {sec.items.map((it) => (
+            <div class="headline">
+              <div class="date">{it.date_label}</div>
+              <h5>{it.url ? <a href={it.url} set:html={it.title_html} /> : <Fragment set:html={it.title_html} />}</h5>
+              {it.summary_html && (it.multi ? <Fragment set:html={it.summary_html} /> : <p set:html={it.summary_html} />)}
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
     <BucketsRail />
   </div>
 </BaseLayout>

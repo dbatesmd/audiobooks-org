@@ -4,6 +4,7 @@ import BucketsRail from '../components/BucketsRail.astro';
 import data from '../data/books.json';
 import chartsData from '../data/charts.json';
 import DealsList from '../components/DealsList.astro';
+import { latestNews } from '../lib/news.js';
 
 const books = data.books;
 const searchEntries = books.flatMap((b) => [{ label: b.title, slug: b.slug }, ...((b.search_aliases || []).map((a) => ({ label: a, slug: b.slug })))]);
@@ -168,22 +169,14 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
       </section>
 
       <section class="block">
-        <div class="blockhead"><h3>Audiobook industry news</h3><a href="/industry-news/">All industry news →</a></div>
-        <div class="headline">
-          <div class="date">Mon Oct 26, 2026</div>
-          <h5>750+ stores count down to midnight for a print book — here's how to be listening at the same minute, free</h5>
-          <p>More than 500 Barnes &amp; Noble stores and ~250 Target countdowns mark the ACOTAR 6 print launch Monday night. The audiobook lands at the same 12:01am Tuesday moment — and the standard edition is free day-one on Hoopla, no waitlist. (Sources: Barnes &amp; Noble Inc press release, Oct 19; AFP, Oct 23–24.)</p>
-        </div>
-        <div class="headline">
-          <div class="date">Oct 7, 2026</div>
-          <h5>Spotify takes audiobooks from 22 to 180+ markets</h5>
-          <p>Spotify's global expansion makes it a real third kind of plan: hours-based. US Premium includes 15 hrs/month from a 700k+ catalogue; the new markets get 12 hrs/month and 350k+ titles, with Audiobooks+ the main route in much of Africa, Asia and Argentina. Our plan comparisons carry the market note — hours are not the same everywhere.</p>
-        </div>
-        <div class="headline">
-          <div class="date">Oct 1, 2026</div>
-          <h5>Audible adds AI inside the listening experience</h5>
-          <p>Character Guide (live in limited beta on Dracula and 1984), Interactive Stories (rolling out this fall), and Visual Explorer (coming soon, debuting on The Cultural Tutor). Exoplanet adds Character Guide on Nov 5. None of this changes who narrates — our Human/Both/AI filter is unaffected.</p>
-        </div>
+        <div class="blockhead"><h3>Latest news</h3><a href="/news/">All news →</a></div>
+        {latestNews(3).map((it) => (
+          <div class="headline">
+            <div class="date">{it.date_label} · {it.section}</div>
+            <h5>{it.url ? <a href={it.url} set:html={it.title_html} /> : <Fragment set:html={it.title_html} />}</h5>
+            {it.short_html && <p set:html={it.short_html} />}
+          </div>
+        ))}
       </section>
 
     </div>
