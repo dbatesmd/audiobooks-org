@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "ai_narrated": false,
@@ -138,7 +138,7 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "ai_narrated": false,
@@ -181,26 +181,26 @@
         },
         {
           "rank": 7,
-          "title": "A Court of Splintered Harmony [Dramatized Adaptation] : A Court of Thorns and Roses 6 (A Court of Thorns and Roses)",
-          "author": "Sarah J. Maas",
-          "runtime": null
-        },
-        {
-          "rank": 8,
-          "title": "The Gate of the Feral Gods: Dungeon Crawler Carl, Book 4 (Unabridged)",
-          "author": "Matt Dinniman",
-          "runtime": null
-        },
-        {
-          "rank": 9,
           "title": "The Dungeon Anarchist's Cookbook: Dungeon Crawler Carl, Book 3 (Unabridged)",
           "author": "Matt Dinniman",
           "runtime": null
         },
         {
-          "rank": 10,
+          "rank": 8,
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "runtime": null
+        },
+        {
+          "rank": 9,
           "title": "The Butcher's Masquerade: Dungeon Crawler Carl, Book 5 (Unabridged)",
           "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 10,
+          "title": "Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones (Unabridged)",
+          "author": "James Clear",
           "runtime": null
         }
       ],
@@ -208,7 +208,7 @@
       "id": "audible-popvortex",
       "name": "PopVortex (Apple)",
       "source": "Apple iTunes audiobook chart via PopVortex",
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2026-12-23",
+  "snapshot_date": "2026-12-24",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
