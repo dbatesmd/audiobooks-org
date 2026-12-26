@@ -50,9 +50,9 @@
         {
           "date_label": "Coming soon",
           "date": null,
-          "url": null,
-          "summary_html": "The GraphicAudio dramatised edition of ACOTAR 6 arrives Dec 23, 2026. Book 7, A Court of Forgotten Melody, is dated Jan 12, 2027.",
-          "title_html": "ACOTAR, dramatised — and Book 7"
+          "url": "/price-check/a-court-of-forgotten-melody/",
+          "summary_html": "The GraphicAudio dramatised edition of ACOTAR 6 came out Dec 23, 2026 (see above). Book 7, <i>A Court of Forgotten Melody</i>, is dated Jan 12, 2027. <a href=\"/price-check/a-court-of-forgotten-melody/\">Price-check →</a>",
+          "title_html": "ACOTAR Book 7, <i>A Court of Forgotten Melody</i>, is next"
         }
       ]
     },
@@ -168,6 +168,13 @@
       "title": "Platforms & Apps",
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">What changed for listeners</span>",
       "items": [
+        {
+          "date_label": "Dec 17, 2026",
+          "date": "2026-12-17",
+          "title_html": "Audiobook ads on Audible stop being free January 18, 2027",
+          "url": "https://advertising.amazon.com/resources/whats-new/sponsored-product-ads-on-Audible",
+          "summary_html": "Amazon says Sponsored Products ads that appear inside Audible leave open beta and become generally available in the US on January 18, 2027; clicks served on Audible are free through January 17 and billed as usual after that. Vendors, self-service advertisers and authors are eligible, and Audible results are lumped into the \"Other on Amazon\" reporting line rather than broken out. For authors and publishers already running US audiobook campaigns, that means spend can rise in January without any change on their side, and PPC Land found no Audible-specific bid control to rein it in. (Source: <a href=\"https://advertising.amazon.com/resources/whats-new/sponsored-product-ads-on-Audible\">Amazon Ads</a>; <a href=\"https://ppc.land/amazons-free-ride-for-audiobook-ads-on-audible-ends-january-18/\">PPC Land</a>.)"
+        },
         {
           "date_label": "Dec 15, 2026",
           "date": "2026-12-15",
