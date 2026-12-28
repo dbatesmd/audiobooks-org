@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "ai_narrated": false,
@@ -138,69 +138,69 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "ai_narrated": false,
       "entries": [
         {
           "rank": 1,
-          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
-          "author": "Matt Dinniman",
-          "runtime": null
-        },
-        {
-          "rank": 2,
           "title": "Harry Potter and the Sorcerer's Stone",
           "author": "J.K. Rowling",
           "runtime": null
         },
         {
-          "rank": 3,
-          "title": "American Hagwon",
-          "author": "Min Jin Lee",
+          "rank": 2,
+          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
+          "author": "Matt Dinniman",
           "runtime": null
         },
         {
-          "rank": 4,
+          "rank": 3,
           "title": "Red Rising (Red Rising)",
           "author": "Pierce Brown",
           "runtime": null
         },
         {
-          "rank": 5,
+          "rank": 4,
           "title": "The Calamity Club: A Novel",
           "author": "Kathryn Stockett",
           "runtime": null
         },
         {
-          "rank": 6,
-          "title": "The 48 Laws of Power",
-          "author": "Robert Greene",
-          "runtime": null
-        },
-        {
-          "rank": 7,
+          "rank": 5,
           "title": "Mad Mabel",
           "author": "Sally Hepworth",
           "runtime": null
         },
         {
+          "rank": 6,
+          "title": "American Hagwon",
+          "author": "Min Jin Lee",
+          "runtime": null
+        },
+        {
+          "rank": 7,
+          "title": "The 48 Laws of Power",
+          "author": "Robert Greene",
+          "runtime": null
+        },
+        {
           "rank": 8,
-          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
-          "author": "Matt Dinniman",
+          "title": "Theo of Golden (Unabridged)",
+          "author": "Allen Levi",
           "runtime": null
         },
         {
           "rank": 9,
-          "title": "Contend",
-          "author": "Philip Anthony Mitchell",
+          "title": "Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones (Unabridged)",
+          "author": "James Clear",
           "runtime": null
         },
         {
           "rank": 10,
-          "title": "The Exchange: After The Firm (Unabridged)",
-          "author": "John Grisham",
+          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
+          "author": "Matt Dinniman",
           "runtime": null
         }
       ],
@@ -208,7 +208,7 @@
       "id": "audible-popvortex",
       "name": "PopVortex (Apple)",
       "source": "Apple iTunes audiobook chart via PopVortex",
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2026-12-27",
+  "snapshot_date": "2026-12-28",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
