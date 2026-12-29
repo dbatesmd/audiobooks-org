@@ -27,10 +27,10 @@
           "title_html": "SHERLOCK: ten new Holmes mysteries from ten authors"
         },
         {
-          "date_label": "Announced Nov 2, 2026 · Out Nov 24",
+          "date_label": "Announced Nov 2, 2026 · Out since Nov 24",
           "date": "2026-11-02",
           "url": "https://collider.com/dune-new-audiobook-recording-frank-herbert-november-24/",
-          "summary_html": "Macmillan Audio has recorded Frank Herbert's <i>Dune</i> from scratch — the first new recording in over 20 years (the incumbent is Macmillan's 2007 full-cast production). Dylan Reilly Fitzpatrick, Imani Jade Powers and Scott Brick narrate; download retail $44.99. Out November 24.",
+          "summary_html": "Macmillan Audio has recorded Frank Herbert's <i>Dune</i> from scratch — the first new recording in over 20 years (the incumbent is Macmillan's 2007 full-cast production). Dylan Reilly Fitzpatrick, Imani Jade Powers and Scott Brick narrate; download retail $44.99. Released November 24, 2026; it runs 23 hrs 35 min. (Source: <a href=\"https://www.audible.com/pd/B0HQ4V4BGY?tag=audiobooksorg\">Audible</a>.)",
           "title_html": "Dune gets its first new recording in over 20 years"
         },
         {
@@ -60,6 +60,20 @@
       "title": "Free This Week",
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">Library &amp; public-domain picks</span>",
       "items": [
+        {
+          "date_label": "Dec 21, 2026",
+          "date": "2026-12-21",
+          "title_html": "Libby and Goodreads launch \"Libby's List\": 80+ free-to-borrow books for the 2027 Reading Challenge",
+          "url": "https://company.overdrive.com/2026/12/21/libby-and-goodreads-celebrate-public-libraries-in-the-2027-reading-challenge/",
+          "summary_html": "OverDrive and Goodreads have added a Libby's List achievement to the 2027 Goodreads Reading Challenge, running January 1 to March 31, 2027. Libby librarians picked more than 80 fiction titles, most available as both ebooks and audiobooks, free to borrow in Libby. You need a card from a participating public library, and availability varies by library, so popular picks will likely mean holds. (Source: <a href=\"https://company.overdrive.com/2026/12/21/libby-and-goodreads-celebrate-public-libraries-in-the-2027-reading-challenge/\">OverDrive</a>; <a href=\"https://www.yahoo.com/entertainment/articles/goodreads-reading-challenge-80-books-210007229.html\">Woman's World via Yahoo</a>, Dec 23.)"
+        },
+        {
+          "date_label": "Dec 27, 2026",
+          "date": "2026-12-27",
+          "title_html": "Public Domain Day 2027: <i>The Good Earth</i>, <i>The Waves</i> and <i>The Glass Key</i> go free Jan 1",
+          "url": "https://www.popsci.com/technology/dracula-frankenstein-enter-public-domain-2027/",
+          "summary_html": "On January 1, 2027, US copyright expires on works published in 1931, including Pearl S. Buck's <i>The Good Earth</i>, Virginia Woolf's <i>The Waves</i>, William Faulkner's <i>Sanctuary</i>, Dashiell Hammett's <i>The Glass Key</i> and Agatha Christie's <i>The Sittaford Mystery</i>. That clears the way for free volunteer recordings on sites like LibriVox, though these take time to appear. The catch: this is US law only, and existing commercial audiobook editions keep their own copyright in the performance, so they stay paid. (Source: <a href=\"https://www.popsci.com/technology/dracula-frankenstein-enter-public-domain-2027/\">Popular Science</a>, Dec 27; <a href=\"https://amazingstories.com/2026/12/public-domain-day/\">Duke Center for the Study of the Public Domain, via Amazing Stories</a>.)"
+        },
         {
           "date_label": "Dec 1, 2026 · more Jan 5 and Feb 2",
           "date": "2026-12-01",
@@ -253,11 +267,11 @@
           "title_html": "Libro.fm's bestselling audiobook of 2026: Yesteryear"
         },
         {
-          "date_label": "Nov 2026",
-          "date": null,
+          "date_label": "Nov 26, 2026",
+          "date": "2026-11-26",
           "url": "/awards/",
-          "summary_html": "The British Audio Awards — the Speakies — have published their 2026 shortlists, and James McAvoy's first audiobook narration, <i>Recall</i>, is on the six-name Narrator shortlist. Winners are named Nov 23 at the Queen Elizabeth Hall, London. Our awards page carries this and every other honour that matters in listening. <a href=\"/awards/\">All awards →</a>",
-          "title_html": "The Speakies shortlists are out — Britain's audiobook awards"
+          "summary_html": "At Britain's audiobook awards, Douglas Stuart's <i>John of John</i>, narrated by Lorne MacFadyen, won Audio of the Year, and James McAvoy won Best Performance: Narrator for his first audiobook, JD Kirk's <i>Recall</i>. Jessie Buckley won Best Audiobook: Romance for narrating <i>The Last Love Song</i>, and Emma Thompson's reading of Gisèle Pelicot's <i>A Hymn to Life</i> took the Speakies Select award. <a href=\"/price-check/john-of-john/\">Price-check <i>John of John</i> →</a> (Source: <a href=\"https://publishingperspectives.com/2026/11/jessie-buckley-james-mcavoy-among-winners-at-the-2026-speakies/\">Publishing Perspectives</a>, Nov 26.)",
+          "title_html": "The Speakies 2026: <i>John of John</i> wins Audio of the Year; James McAvoy takes Narrator"
         },
         {
           "date_label": "October recap",
