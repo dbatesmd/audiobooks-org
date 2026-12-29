@@ -7,7 +7,6 @@ import DealsList from '../components/DealsList.astro';
 import { latestNews } from '../lib/news.js';
 
 const books = data.books;
-const searchEntries = books.flatMap((b) => [{ label: b.title, slug: b.slug }, ...((b.search_aliases || []).map((a) => ({ label: a, slug: b.slug })))]);
 const chartHeads = chartsData.charts.map((c) => ({
   name: c.name,
   top: c.entries[0],
@@ -80,9 +79,7 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
         <form id="pc-search" style="display:flex;gap:8px;margin-bottom:14px">
           <input id="pc-q" list="pc-list" placeholder="e.g. A Court of Splintered Harmony" autocomplete="off"
                  style="flex:1;padding:10px 12px;font-size:14px;border:1.5px solid #d9d2bd;border-radius:8px" />
-          <datalist id="pc-list">
-            {searchEntries.map((e) => <option value={e.label} data-slug={e.slug}></option>)}
-          </datalist>
+          <datalist id="pc-list"></datalist>
           <button type="submit" style="padding:10px 18px;font-weight:800;border:0;border-radius:8px;background:#1b2a4a;color:#fff;cursor:pointer">Check prices</button>
         </form>
         <p id="pc-miss" style="display:none;font-size:13.5px;color:#7a2b12;line-height:1.5;background:#fff3df;border:1px solid #f0d39a;border-radius:10px;padding:10px 12px"></p>
@@ -94,10 +91,21 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
             var form = document.getElementById('pc-search');
             var input = document.getElementById('pc-q');
             var miss = document.getElementById('pc-miss');
-            var opts = {};
-            document.querySelectorAll('#pc-list option').forEach(function (o) {
-              opts[o.value.toLowerCase()] = o.getAttribute('data-slug');
-            });
+            var opts = {}, loaded = false;
+            function load() {
+              if (load.p) return load.p;
+              load.p = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (list) {
+                var dl = document.getElementById('pc-list'), frag = document.createDocumentFragment();
+                list.forEach(function (e) { opts[e[0].toLowerCase()] = e[1]; var o = document.createElement('option'); o.value = e[0]; frag.appendChild(o); });
+                dl.appendChild(frag); loaded = true;
+              }).catch(function () { loaded = true; });
+              return load.p;
+            }
+            input.addEventListener('focus', load, { once: true });
+            (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(load);
+            form.addEventListener('submit', function (ev) {
+              if (!loaded) { ev.preventDefault(); ev.stopImmediatePropagation(); load().then(function () { form.dispatchEvent(new Event('submit', { cancelable: true })); }); }
+            }, true);
             function normalise(s) {
               return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(audiobook|audio book)\b/g, '').replace(/\s+/g, ' ').trim();
             }

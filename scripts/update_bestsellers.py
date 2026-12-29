@@ -162,18 +162,19 @@ def fetch_librivox():
 
 
 def get_gutenberg_ai():
-    """Curated top Gutenberg AI audiobooks (Microsoft/MIT), ordered by Gutenberg popularity."""
+    """Curated top Gutenberg AI audiobooks (Microsoft/MIT), ordered by Gutenberg popularity.
+    Links go to an Internet Archive search, not guessed item IDs (three guessed IDs 404ed, Dec 2026)."""
     return [
-        {"rank": 1,  "title": "Frankenstein",                    "author": "Mary Shelley",            "duration": "~8 hrs",  "link": "https://archive.org/details/synapseml_gutenberg_frankenstein_by_mary_wollstonecraft_she"},
-        {"rank": 2,  "title": "Dracula",                          "author": "Bram Stoker",              "duration": "~16 hrs", "link": "https://archive.org/details/synapseml_gutenberg_dracula_by_bram_stoker"},
-        {"rank": 3,  "title": "Pride and Prejudice",              "author": "Jane Austen",              "duration": "~12 hrs", "link": "https://archive.org/details/synapseml_gutenberg_pride_and_prejudice_by_jane_austen"},
-        {"rank": 4,  "title": "The Picture of Dorian Gray",       "author": "Oscar Wilde",              "duration": "~9 hrs",  "link": "https://archive.org/details/synapseml_gutenberg_the_picture_of_dorian_gray_by_oscar_wi"},
-        {"rank": 5,  "title": "The Call of the Wild",             "author": "Jack London",              "duration": "~3 hrs",  "link": "https://archive.org/details/synapseml_gutenberg_the_call_of_the_wild_by_jack_london"},
-        {"rank": 6,  "title": "Romeo and Juliet",                 "author": "William Shakespeare",      "duration": "~2 hrs",  "link": "https://archive.org/details/synapseml_gutenberg_romeo_and_juliet_by_william_shakespeare"},
-        {"rank": 7,  "title": "Moby Dick",                        "author": "Herman Melville",          "duration": "~24 hrs", "link": "https://archive.org/details/synapseml_gutenberg_moby_dick_by_herman_melville"},
-        {"rank": 8,  "title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll",            "duration": "~3 hrs",  "link": "https://archive.org/details/synapseml_gutenberg_alice_s_adventures_in_wonderland_by_lewi"},
-        {"rank": 9,  "title": "The Scarlet Letter",               "author": "Nathaniel Hawthorne",      "duration": "~8 hrs",  "link": "https://archive.org/details/synapseml_gutenberg_the_scarlet_letter_by_nathaniel_hawthorne"},
-        {"rank": 10, "title": "The Yellow Wallpaper",             "author": "Charlotte Perkins Gilman", "duration": "~1 hr",   "link": "https://archive.org/details/synapseml_gutenberg_the_yellow_wallpaper_by_charlotte_perkins"},
+        {"rank": 1,  "title": "Frankenstein",                    "author": "Mary Shelley",            "duration": "~8 hrs",  "link": "https://archive.org/search?query=%22Frankenstein%22+Gutenberg&mediatype=audio"},
+        {"rank": 2,  "title": "Dracula",                          "author": "Bram Stoker",              "duration": "~16 hrs", "link": "https://archive.org/search?query=%22Dracula%22+Gutenberg&mediatype=audio"},
+        {"rank": 3,  "title": "Pride and Prejudice",              "author": "Jane Austen",              "duration": "~12 hrs", "link": "https://archive.org/search?query=%22Pride+and+Prejudice%22+Gutenberg&mediatype=audio"},
+        {"rank": 4,  "title": "The Picture of Dorian Gray",       "author": "Oscar Wilde",              "duration": "~9 hrs",  "link": "https://archive.org/search?query=%22The+Picture+of+Dorian+Gray%22+Gutenberg&mediatype=audio"},
+        {"rank": 5,  "title": "The Call of the Wild",             "author": "Jack London",              "duration": "~3 hrs",  "link": "https://archive.org/search?query=%22The+Call+of+the+Wild%22+Gutenberg&mediatype=audio"},
+        {"rank": 6,  "title": "Romeo and Juliet",                 "author": "William Shakespeare",      "duration": "~2 hrs",  "link": "https://archive.org/search?query=%22Romeo+and+Juliet%22+Gutenberg&mediatype=audio"},
+        {"rank": 7,  "title": "Moby Dick",                        "author": "Herman Melville",          "duration": "~24 hrs", "link": "https://archive.org/search?query=%22Moby+Dick%22+Gutenberg&mediatype=audio"},
+        {"rank": 8,  "title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll",            "duration": "~3 hrs",  "link": "https://archive.org/search?query=%22Alice%27s+Adventures+in+Wonderland%22+Gutenberg&mediatype=audio"},
+        {"rank": 9,  "title": "The Scarlet Letter",               "author": "Nathaniel Hawthorne",      "duration": "~8 hrs",  "link": "https://archive.org/search?query=%22The+Scarlet+Letter%22+Gutenberg&mediatype=audio"},
+        {"rank": 10, "title": "The Yellow Wallpaper",             "author": "Charlotte Perkins Gilman", "duration": "~1 hr",   "link": "https://archive.org/search?query=%22The+Yellow+Wallpaper%22+Gutenberg&mediatype=audio"},
     ]
 
 

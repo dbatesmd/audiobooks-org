@@ -10,7 +10,31 @@ export function getStaticPaths() {
 
 const { book } = Astro.props;
 const all = data.books;
-const searchEntries = all.flatMap((b) => [{ label: b.title, slug: b.slug }, ...((b.search_aliases || []).map((a) => ({ label: a, slug: b.slug })))]);
+// Short title for <title>: drop subtitles and edition notes so Google shows the whole thing.
+const shortTitle = (t) => {
+  let x = t.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  if (x.length > 38 && x.includes(':')) x = x.split(':')[0].trim();
+  return x;
+};
+const pageTitle = (() => {
+  const st = shortTitle(book.title);
+  const full = `${st} audiobook: price check | Audiobooks.org`;
+  if (full.length <= 68) return full;
+  const mid = `${st} audiobook price check`;
+  return mid.length <= 68 ? mid : `${st.slice(0, 50).trim()}… audiobook price check`;
+})();
+// Related price-checks: same series, then same author, then same genre, then nearest release in the same tier.
+const related = (() => {
+  const out = []; const seen = new Set([book.slug]);
+  const add = (arr) => { for (const b of arr) { if (out.length >= 4) break; if (!seen.has(b.slug) && !b.hub) { seen.add(b.slug); out.push(b); } } };
+  if (book.series) add(all.filter((b) => b.series === book.series));
+  add(all.filter((b) => b.author === book.author));
+  if (book.genre) add(all.filter((b) => b.genre === book.genre));
+  const rd = (b) => Date.parse(b.release_date || '2000-01-01');
+  add(all.filter((b) => b.tier === book.tier).sort((a, b2) => Math.abs(rd(a) - rd(book)) - Math.abs(rd(b2) - rd(book))));
+  add([...all].sort((a, b2) => Math.abs(rd(a) - rd(book)) - Math.abs(rd(b2) - rd(book))));
+  return out;
+})();
 const seriesBooks = book.series ? all.filter((b) => b.series === book.series && !b.hub).sort((x, y) => (x.series_position || 0) - (y.series_position || 0)) : [];
 const seriesHub = book.series ? all.find((b) => b.hub && b.series === book.series) : null;
 const kobo = book.prices?.kobo;
@@ -67,7 +91,7 @@ const ld = book.hub
 if (!book.hub && book.narrator) ld.readBy = { '@type': 'Person', name: book.narrator };
 if (!book.hub && kobo) ld.offers = { '@type': 'Offer', price: kobo.amount.toFixed(2), priceCurrency: kobo.currency };
 ---
-<BaseLayout title={`${book.title} audiobook price-check — Audiobooks.org`} description={`Price check: ${book.title} by ${book.author} — every way to get the audiobook: free library routes, cheapest copy to own, and plan inclusion, checked and dated.`}>
+<BaseLayout title={pageTitle} description={`Price check: ${book.title} by ${book.author} — every way to get the audiobook: free library routes, cheapest copy to own, and plan inclusion, checked and dated.`}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <div class="hero">
     <div class="kicker">Price-check</div>
@@ -89,9 +113,7 @@ if (!book.hub && kobo) ld.offers = { '@type': 'Offer', price: kobo.amount.toFixe
         <form action="/price-check/" method="get" style="display:flex;gap:8px;margin-bottom:16px" onsubmit="return false">
           <input id="pc2-q" list="pc2-list" placeholder="Check another book…" autocomplete="off"
                  style="flex:1;padding:10px 12px;font-size:14px;border:1.5px solid #d9d2bd;border-radius:8px" />
-          <datalist id="pc2-list">
-            {searchEntries.map((e) => <option value={e.label} data-slug={e.slug}></option>)}
-          </datalist>
+          <datalist id="pc2-list"></datalist>
           <button type="button" id="pc2-go" style="padding:10px 18px;font-weight:800;border:0;border-radius:8px;background:#1b2a4a;color:#fff;cursor:pointer">Check prices</button>
         </form>
         <p id="pc2-miss" style="display:none;font-size:13.5px;color:#7a2b12;line-height:1.5;background:#fff3df;border:1px solid #f0d39a;border-radius:10px;padding:10px 12px;margin:-6px 0 16px"></p>
@@ -100,10 +122,18 @@ if (!book.hub && kobo) ld.offers = { '@type': 'Offer', price: kobo.amount.toFixe
             var input = document.getElementById('pc2-q');
             var btn = document.getElementById('pc2-go');
             var miss = document.getElementById('pc2-miss');
-            var opts = {};
-            document.querySelectorAll('#pc2-list option').forEach(function (o) {
-              opts[o.value.toLowerCase()] = o.getAttribute('data-slug');
-            });
+            var opts = {}, loaded = false;
+            function load() {
+              if (load.p) return load.p;
+              load.p = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (list) {
+                var dl = document.getElementById('pc2-list'), frag = document.createDocumentFragment();
+                list.forEach(function (e) { opts[e[0].toLowerCase()] = e[1]; var o = document.createElement('option'); o.value = e[0]; frag.appendChild(o); });
+                dl.appendChild(frag); loaded = true;
+              }).catch(function () { loaded = true; });
+              return load.p;
+            }
+            input.addEventListener('focus', load, { once: true });
+            (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(load);
             function normalise(s) {
               return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(audiobook|audio book)\b/g, '').replace(/\s+/g, ' ').trim();
             }
@@ -119,6 +149,7 @@ if (!book.hub && kobo) ld.offers = { '@type': 'Offer', price: kobo.amount.toFixe
             }
             var lastHandled = '';
             function go() {
+              if (!loaded) { load().then(go); return; }
               var raw = input.value || '';
               if (!raw.trim()) return;
               // 'change' and the button click can both fire for one search.
@@ -336,8 +367,27 @@ if (!book.hub && kobo) ld.offers = { '@type': 'Offer', price: kobo.amount.toFixe
 
       </section>
 
+      {related.length > 0 && (
+        <section class="block">
+          <div class="blockhead"><h3>Related price-checks</h3><a href="/price-check/">All price-checks →</a></div>
+          <ul class="related">
+            {related.map((b) => (
+              <li><a href={`/price-check/${b.slug}/`}><b>{b.title}</b></a><span>{b.author}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
     </div>
 
     <BucketsRail />
   </div>
 </BaseLayout>
+<style>
+  .related{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
+  .related li{font-size:14px;line-height:1.35}
+  .related a{color:#1b2a4a;text-decoration:none}
+  .related a:hover{text-decoration:underline}
+  .related span{display:block;font-size:12.5px;color:#77808a}
+  @media(max-width:600px){.related{grid-template-columns:1fr}}
+</style>
