@@ -1,0 +1,13 @@
+# Audiobooks.org
+
+> Independent guide for audiobook listeners since 2000: how to listen free, cheap or unlimited, with dated price-checks, current deals, bestseller charts, and plain-English coverage of AI narration. No sign-up, no paywall.
+
+## Key pages
+- [Free audiobooks](https://audiobooks.org/free-books/): library apps (Libby, Hoopla), public-domain sources (LibriVox, Gutenberg), free trials
+- [Deals](https://audiobooks.org/deals/): current verified audiobook deals, each with check date and end date
+- [Unlimited plans compared](https://audiobooks.org/unlimited/): Audible, Spotify Audiobooks+, Everand, Kobo and others
+- [Price-checks](https://audiobooks.org/price-check/): per-title price comparisons across stores, with check dates
+- [Bestseller charts](https://audiobooks.org/bestsellers.html): NYT, Apple/PopVortex, LibriVox, updated daily
+- [AI in audiobooks](https://audiobooks.org/ai-audiobooks/): AI narration for listeners and publishers
+- [News](https://audiobooks.org/news/): audiobook industry news, updated several times a week
+- [About](https://audiobooks.org/about/)

@@ -6,6 +6,10 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
 RewriteRule ^(.*)$ https://audiobooks.org/$1 [R=301,L]
 
+# Legacy 2000-2008 site pages that still carry backlinks (Semrush Indexed Pages, Dec 2026)
+RewriteRule ^books(/.*)?$ https://audiobooks.org/free-books/ [R=301,L,NC,QSD]
+RewriteRule ^bookDesc\.php$ https://audiobooks.org/free-books/ [R=301,L,NC,QSD]
+RewriteRule ^free-book-list\.html$ https://audiobooks.org/free-books/ [R=301,L,NC]
 Redirect 301 /index.html /
 Redirect 301 /bestsellers/ /bestsellers.html
 Redirect 301 /paid-platforms.html /unlimited/
