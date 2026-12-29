@@ -1,6 +1,10 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.audiobooks\.org$ [NC]
 RewriteRule ^(.*)$ https://audiobooks.org/$1 [R=301,L]
+# One canonical host: force https too (guarded so a TLS-terminating proxy cannot loop)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^(.*)$ https://audiobooks.org/$1 [R=301,L]
 
 Redirect 301 /index.html /
 Redirect 301 /bestsellers/ /bestsellers.html
