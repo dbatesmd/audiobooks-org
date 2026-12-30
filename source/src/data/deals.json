@@ -30,6 +30,20 @@
       "source": "FreshCalendars report (updated 2026-12-25) quoting Spotify's US terms: '$0 for 3 months, then $12.99 a month after', ends Dec. 31, 2026, only if you haven't tried Premium before: https://freshcalendars.com/news/spotify-audible-holiday-deals-2026-premium-free-trial-end-dates/ ; Spotify US Premium page title in search results on 2026-12-25: 'Try 3 months for $0': https://www.spotify.com/us/premium/"
     },
     {
+      "id": "spotify-audiobooks-plus-3-months-free",
+      "kind": "plan",
+      "store": "Spotify",
+      "headline": "Spotify Audiobooks+: 3 months free, 15 extra audiobook hours a month",
+      "price": "$0 for 3 months",
+      "was": "$11.99/mo",
+      "who": "Premium subscribers who haven't tried Audiobooks+ before",
+      "detail": "An add-on for people who already have Spotify Premium. Renews at $11.99/month, on top of your Premium bill, unless you cancel. On Family and Duo plans, only the plan manager can buy it.",
+      "ends": "2027-01-19",
+      "checked_date": "2026-12-30",
+      "url": "https://www.spotify.com/us/premium/add-ons/audiobooks-plus/",
+      "source": "Spotify US Audiobooks+ page, checked 2026-12-30: 3 months for $0, then $11.99/month billed on top of Premium, offer ends January 19, 2027, only for users who haven't tried Audiobooks+ before: https://www.spotify.com/us/premium/add-ons/audiobooks-plus/ ; plan-manager rule: https://www.fdaytalk.com/spotify-unlimited-audiobooks/"
+    },
+    {
       "id": "chirp-dollar-deals",
       "kind": "store-sale",
       "store": "Chirp",
