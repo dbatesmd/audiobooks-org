@@ -183,6 +183,13 @@
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">What changed for listeners</span>",
       "items": [
         {
+          "date_label": "Dec 10, 2026",
+          "date": "2026-12-10",
+          "title_html": "YouTube opens a free Books hub with full audiobooks, US only for now",
+          "url": "https://thenextweb.com/news/youtube-books-hub-free-audiobooks-spotify-audible",
+          "summary_html": "YouTube launched youtube.com/books on December 10, 2026, mixing BookTube videos with full-length audiobooks you can stream without a subscription. The catch is the catalogue: titles come from Podium and INaudio, YouTube would not say how many there are, and Penguin Random House and Simon &amp; Schuster have not signed on, so do not expect the bestseller list. It is a useful free shelf for genre listening, not a replacement for Libby or a paid plan. (Source: <a href=\"https://thenextweb.com/news/youtube-books-hub-free-audiobooks-spotify-audible\">The Next Web</a>, <a href=\"https://goodereader.com/blog/e-book-news/youtube-launches-a-new-hub-for-free-books-and-audiobooks/\">Good e-Reader</a>.)"
+        },
+        {
           "date_label": "Dec 17, 2026",
           "date": "2026-12-17",
           "title_html": "Audiobook ads on Audible stop being free January 18, 2027",
@@ -230,6 +237,13 @@
       "title": "Awards & Charts Recap",
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">Monthly, and in awards season</span>",
       "items": [
+        {
+          "date_label": "Dec 22, 2026",
+          "date": "2026-12-22",
+          "title_html": "Most-listened of 2026: <i>Project Hail Mary</i> tops Audible, <i>Yesteryear</i> tops Spotify",
+          "url": "/price-check/project-hail-mary/",
+          "summary_html": "NPR rounded up the platforms' year-end listening data: Andy Weir's <i>Project Hail Mary</i>, an Audible exclusive in audio, was Audible's most-listened book of 2026, while Caro Claire Burke's <i>Yesteryear</i> led both Spotify and Libro.fm. Romantasy filled out the top tens, with <i>A Court of Thorns and Roses</i> and the <i>Fourth Wing</i> series on both the Spotify and Audible lists, and Spotify said its audiobook listening hours rose more than 30 percent. If you want either of the leaders without buying, check your library first. <a href=\"/price-check/project-hail-mary/\">Price-check →</a> <a href=\"/price-check/yesteryear/\">Price-check <i>Yesteryear</i> →</a> (Source: <a href=\"https://www.nhpr.org/2026-12-29/listen-up-here-are-the-audiobooks-that-people-spent-the-most-hours-with-in-2026\">NPR, via NHPR</a>.)"
+        },
         {
           "date_label": "Dec 2026",
           "date": "2026-12-07",
