@@ -56,7 +56,7 @@ def fetch_nyt(list_name):
             m = re.search(r"/([A-Z0-9]{10})(?:[/?]|$)", b.get("amazon_product_url", ""))
             if m:
                 asin = m.group(1)
-            link = f"https://www.audible.com/search?tag={AFFILIATE_TAG}&keywords={requests.utils.quote(b.get('title', ''))}"
+            link = f"https://www.amazon.com/s?k={requests.utils.quote(b.get('title', ''))}&i=audible&tag={AFFILIATE_TAG}"
             out.append({
                 "rank":   b.get("rank", 0),
                 "title":  b.get("title", ""),
@@ -111,11 +111,11 @@ def fetch_popvortex():
             if audible_link:
                 kw = re.search(r"keywords=([^&]+)", audible_link["href"])
                 if kw:
-                    link = f"https://www.audible.com/search?tag={AFFILIATE_TAG}&keywords={kw.group(1)}"
+                    link = f"https://www.amazon.com/s?k={kw.group(1)}&i=audible&tag={AFFILIATE_TAG}"
             elif apple_link:
                 link = apple_link["href"]
             else:
-                link = f"https://www.audible.com/search?tag={AFFILIATE_TAG}&keywords={requests.utils.quote(title + ' ' + author)}"
+                link = f"https://www.amazon.com/s?k={requests.utils.quote(title + ' ' + author)}&i=audible&tag={AFFILIATE_TAG}"
 
             books.append({
                 "rank":   i + 1,
