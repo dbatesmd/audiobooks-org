@@ -11,9 +11,9 @@
       "who": "New members only (not current members or trialists; excludes anyone who took more than two Audible promotions in the last 14 months)",
       "detail": "Pick one audiobook a month from the full catalogue; $3.96 total for four months. The $20 bonus is for audio purchases on Audible.com and expires Jan 31, 2027. Renews at $8.99/month unless you cancel.",
       "ends": "2027-01-03",
-      "checked_date": "2026-12-30",
+      "checked_date": "2027-01-01",
       "url": "https://www.audible.com/ep/holiday-offer?tag=audiobooksorg",
-      "source": "Audible holiday offer page, copy retrieved and read 2026-12-30: 'Only $0.99/mo for the first 4 months + $20 Audible bonus', 'Auto-renews at $8.99/mo after 4 months', 'Offer available until January 3, 2027 at 11:59PM PT', $20 bonus expires January 31, 2027; only for consumers who are not existing Audible members or in a trial: https://www.audible.com/ep/holiday-offer"
+      "source": "Audible holiday offer page, copy retrieved 2027-01-01: 'Last chance: $0.99/mo for 4 months + $20 Audible bonus', 'Auto-renews at $8.99/mo after 4 months. Offer ends January 3, 2027.', $20 bonus expires January 31, 2027 at 11:59 PM PT; only for consumers who are not existing Audible members or in a trial: https://www.audible.com/ep/holiday-offer"
     },
     {
       "id": "spotify-audiobooks-plus-3-months-free",
@@ -25,9 +25,9 @@
       "who": "Premium subscribers who haven't tried Audiobooks+ before",
       "detail": "An add-on for people who already have Spotify Premium. Renews at $11.99/month, on top of your Premium bill, unless you cancel. On Family and Duo plans, only the plan manager can buy it.",
       "ends": "2027-01-19",
-      "checked_date": "2026-12-30",
+      "checked_date": "2027-01-01",
       "url": "https://www.spotify.com/us/premium/add-ons/audiobooks-plus/",
-      "source": "Spotify US Audiobooks+ page, checked 2026-12-30: 3 months for $0, then $11.99/month billed on top of Premium, offer ends January 19, 2027, only for users who haven't tried Audiobooks+ before: https://www.spotify.com/us/premium/add-ons/audiobooks-plus/ ; plan-manager rule: https://www.fdaytalk.com/spotify-unlimited-audiobooks/"
+      "source": "Spotify US Audiobooks+ page, checked 2027-01-01: 'Get 3 months for $0', '$11.99/month after trial, billed on top of Premium', 'Audiobooks+ offer ends January 19, 2027', 'Only for users who haven't tried Audiobooks+ before': https://www.spotify.com/us/premium/add-ons/audiobooks-plus/ ; plan-manager rule: https://www.fdaytalk.com/spotify-unlimited-audiobooks/"
     },
     {
       "id": "chirp-dollar-deals",
@@ -39,9 +39,9 @@
       "who": "Anyone (free Chirp account)",
       "detail": "A rotating list of audiobooks at $0.99 each, refreshed daily; most titles run 3 to 5 days. Yours to keep.",
       "ends": null,
-      "checked_date": "2026-12-30",
+      "checked_date": "2027-01-01",
       "url": "https://www.chirpbooks.com/audiobook-lists/chirp-dollar-deals",
-      "source": "Chirp Dollar Deals page, updated 12/29/2026 ('great titles at only $1 each'), checked 2026-12-30: https://www.chirpbooks.com/audiobook-lists/chirp-dollar-deals"
+      "source": "Chirp Dollar Deals page, 'Updated: 01/01/2027' ('great titles at only $1 each'), checked 2027-01-01: https://www.chirpbooks.com/audiobook-lists/chirp-dollar-deals"
     },
     {
       "id": "librofm-credit-bundles-10",
@@ -51,11 +51,11 @@
       "price": "10% off",
       "was": null,
       "who": "Anyone; bundles can be gifted",
-      "detail": "Prepaid audiobook credits at a discount, and every purchase supports an independent bookstore you choose. The 24-credit bundle is 10% off until January 4, 2027, and bundles bought through December 31 come with a choice of one of eight seasonal audiobooks.",
+      "detail": "Prepaid audiobook credits at a discount, and every purchase supports an independent bookstore you choose. The 24-credit bundle is 10% off until January 4, 2027.",
       "ends": "2027-01-04",
-      "checked_date": "2026-12-30",
+      "checked_date": "2027-01-01",
       "url": "https://libro.fm/gift",
-      "source": "Libro.fm gift page, checked 2026-12-30: 'Get 10% off credit bundles!', 'When you purchase any credit bundle through the end of the year, you'll get to choose from eight seasonal audiobooks', https://libro.fm/gift ; end date from AudiobookAddicts deals list (modified 2026-12-27, last checked 2026-12-26): 24-credit bundle 10% off until January 4, https://audiobookaddicts.com/best-audiobook-deals/"
+      "source": "Libro.fm gift page, checked 2027-01-01: 'Get 10% off credit bundles!', 'Credit bundles: 10% off for a limited time!', https://libro.fm/gift ; end date from AudiobookAddicts deals list (last checked 2026-12-26): 24-credit bundle 10% off until January 4, https://audiobookaddicts.com/best-audiobook-deals/"
     },
     {
       "id": "audiobooks-com-2-months-for-1",
@@ -67,9 +67,9 @@
       "who": "New customers only",
       "detail": "Each of the first two months includes one subscription audiobook plus one VIP book, for $0.50 a month. Renews at $14.95/month unless you cancel.",
       "ends": null,
-      "checked_date": "2026-12-30",
+      "checked_date": "2027-01-01",
       "url": "https://www.audiobooks.com/2monthsfor1",
-      "source": "Audiobooks.com offer page, checked 2026-12-30: 'your first 2 months for $0.50 a month (Just $1 total)!', 'Enjoy 1 audiobook (and 1 VIP book) every month for 2 months, $14.95/month afterwards. New customers only.' No end date stated: https://www.audiobooks.com/2monthsfor1"
+      "source": "Audiobooks.com offer page, checked 2027-01-01: 'Limited Time Offer | Get 2 Months For $1', 'your first 2 months for $0.50 a month (Just $1 total)!', 'Enjoy 1 audiobook (and 1 VIP book) every month for 2 months, $14.95/month afterwards. New customers only.' No end date stated: https://www.audiobooks.com/2monthsfor1"
     },
     {
       "id": "audiobooks-com-30-day-trial",
@@ -81,9 +81,9 @@
       "who": "New members only",
       "detail": "The trial includes one premium audiobook of your choice plus two bonus VIP Rewards audiobooks. Renews at $14.95/month unless you cancel before the 30 days end.",
       "ends": null,
-      "checked_date": "2026-12-30",
+      "checked_date": "2027-01-01",
       "url": "https://www.audiobooks.com/signup",
-      "source": "Audiobooks.com signup page, checked 2026-12-30: 'Sign up for your 3-book, 30-day free trial', 'get your first book free and 2 books from our VIP selection', then $14.95 per month: https://www.audiobooks.com/signup"
+      "source": "Audiobooks.com pricing page, copy retrieved 2026-12-31, and homepage, copy retrieved 2027-01-01: '30 day Free Trial', 'your first premium audiobook free PLUS 2 bonus VIP Rewards audiobooks', then 'a monthly subscription fee of $14.95': https://audiobooks.com/pricing , https://www.audiobooks.com/"
     }
   ]
 }
