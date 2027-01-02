@@ -68,7 +68,7 @@
       "id": "nyt-fiction",
       "name": "NYT Fiction",
       "source": "New York Times audio fiction bestsellers, as charted on the live site",
-      "updated": "2027-01-01"
+      "updated": "2027-01-02"
     },
     {
       "ai_narrated": false,
@@ -138,21 +138,21 @@
       "id": "nyt-nonfiction",
       "name": "NYT Nonfiction",
       "source": "New York Times audio nonfiction bestsellers, as charted on the live site",
-      "updated": "2027-01-01"
+      "updated": "2027-01-02"
     },
     {
       "ai_narrated": false,
       "entries": [
         {
           "rank": 1,
-          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
-          "author": "Matt Dinniman",
+          "title": "The Calamity Club: A Novel",
+          "author": "Kathryn Stockett",
           "runtime": null
         },
         {
           "rank": 2,
-          "title": "The Calamity Club: A Novel",
-          "author": "Kathryn Stockett",
+          "title": "Dungeon Crawler Carl: Dungeon Crawler Carl, Book 1 (Unabridged)",
+          "author": "Matt Dinniman",
           "runtime": null
         },
         {
@@ -163,44 +163,44 @@
         },
         {
           "rank": 4,
-          "title": "Red Rising (Red Rising)",
-          "author": "Pierce Brown",
-          "runtime": null
-        },
-        {
-          "rank": 5,
           "title": "Harry Potter and the Sorcerer's Stone",
           "author": "J.K. Rowling",
           "runtime": null
         },
         {
-          "rank": 6,
-          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
-          "author": "Matt Dinniman",
-          "runtime": null
-        },
-        {
-          "rank": 7,
-          "title": "The Dungeon Anarchist's Cookbook: Dungeon Crawler Carl, Book 3 (Unabridged)",
-          "author": "Matt Dinniman",
-          "runtime": null
-        },
-        {
-          "rank": 8,
-          "title": "Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones (Unabridged)",
-          "author": "James Clear",
-          "runtime": null
-        },
-        {
-          "rank": 9,
+          "rank": 5,
           "title": "The Stolen Queen: A Novel (Unabridged)",
           "author": "Fiona Davis",
           "runtime": null
         },
         {
-          "rank": 10,
+          "rank": 6,
+          "title": "Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones (Unabridged)",
+          "author": "James Clear",
+          "runtime": null
+        },
+        {
+          "rank": 7,
+          "title": "Carl's Doomsday Scenario: Dungeon Crawler Carl, Book 2 (Unabridged)",
+          "author": "Matt Dinniman",
+          "runtime": null
+        },
+        {
+          "rank": 8,
+          "title": "Contend",
+          "author": "Philip Anthony Mitchell",
+          "runtime": null
+        },
+        {
+          "rank": 9,
           "title": "Theo of Golden (Unabridged)",
           "author": "Allen Levi",
+          "runtime": null
+        },
+        {
+          "rank": 10,
+          "title": "Red Rising (Red Rising)",
+          "author": "Pierce Brown",
           "runtime": null
         }
       ],
@@ -208,7 +208,7 @@
       "id": "audible-popvortex",
       "name": "PopVortex (Apple)",
       "source": "Apple iTunes audiobook chart via PopVortex",
-      "updated": "2027-01-01"
+      "updated": "2027-01-02"
     },
     {
       "ai_narrated": false,
@@ -278,7 +278,7 @@
       "id": "librivox",
       "name": "LibriVox new arrivals",
       "source": "LibriVox recently added (free, public domain)",
-      "updated": "2027-01-01"
+      "updated": "2027-01-02"
     },
     {
       "ai_narrated": true,
@@ -348,11 +348,11 @@
       "id": "gutenberg-ai",
       "name": "Gutenberg AI",
       "source": "Project Gutenberg AI-narrated classics chart, as charted on the live site",
-      "updated": "2027-01-01"
+      "updated": "2027-01-02"
     }
   ],
   "note": "Refreshed daily by scripts/update_bestsellers.py (GitHub Action). A chart whose fetch fails keeps its last good data and its own date.",
-  "snapshot_date": "2027-01-01",
+  "snapshot_date": "2027-01-02",
   "source_page": "https://audiobooks.org/bestsellers.html",
   "status": "live"
 }
