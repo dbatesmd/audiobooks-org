@@ -2,27 +2,30 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BucketsRail from '../components/BucketsRail.astro';
 
-// Libby vs Hoopla explainer, researched 2027-01-02. Every figure below is
-// taken from the source linked next to it (library notices, trade press,
-// the companies' own pages). Update the "Updated" line when figures change.
-const P = 'font-size:14px;color:#44505c;line-height:1.6;margin:0 0 12px';
+// Libby vs Hoopla explainer. Researched 2027-01-02; revised the same day
+// after a fact-check pass. Every figure is from the source linked beside it
+// or in the Sources list. Update the "Updated" line when figures change.
+const P = 'font-size:15px;color:#3d4955;line-height:1.65;margin:0 0 14px;max-width:68ch';
+const LI = 'font-size:15px;color:#3d4955;line-height:1.65;margin:0 0 14px;padding-left:20px;max-width:68ch';
 const rows = [
-  ['Company', 'OverDrive, Cleveland, Ohio (founded 1986)', 'Midwest Tape, Holland, Ohio (founded 1989)'],
-  ['Owner', 'KKR, the private-equity firm, since 2020', 'Midwest Tape, a library media distributor'],
-  ['App launched', '2017 (replaced the old OverDrive app, retired May 2023)', '2013'],
-  ['How your library pays', 'Buys a licence for each copy, often time- or loan-limited', 'Pays every time anyone borrows a title'],
-  ['What you see', 'Hold queues on popular titles', 'No queue: borrow instantly, up to a monthly limit'],
-  ['Typical limits', 'Set by your library (loans and holds at once)', 'Often 5 or 6 borrows a month; some libraries add daily budget caps'],
-  ['Audiobook loan', 'Usually 7, 14 or 21 days, set by your library', '21 days'],
-  ['Also carries', 'Ebooks, magazines; Kanopy video is a sister service', 'Ebooks, comics, music, movies, TV'],
+  ['Cost to you', 'Free with a participating library card', 'Free with a participating library card'],
+  ['Can I start listening right away?', 'Yes, if a copy is free; popular titles often have a wait', 'Yes for Instant titles, up to your library\'s limits'],
+  ['Can I reserve a book?', 'Yes, place a hold', 'Only on Flex titles'],
+  ['Audiobook loan', 'Usually 7, 14 or 21 days (you choose, within your library\'s options)', '21 days'],
+  ['What limits you', 'Loans and holds at once; waiting lists', 'A monthly Instant allowance, sometimes a library-wide daily budget, Flex limits'],
+  ['Does returning early help?', 'Yes, it frees a loan slot', 'Flex: yes. Instant: no, the borrow is already used'],
+  ['Best reason to use it', 'Your library\'s chosen collection, including most big new releases', 'Instant access and a different selection'],
+  ['Biggest frustration', 'Waiting months for popular books', 'Running out of borrows, or finding the day\'s budget gone'],
 ];
 ---
-<BaseLayout title="Libby vs Hoopla: Which Free Library App Will Still Be There? | Audiobooks.org" description="Libby and Hoopla both lend audiobooks free with a library card, but libraries pay for them very differently. What each costs your library, who owns them, why libraries are dropping Hoopla, and what to do about it.">
+<BaseLayout title="Libby vs Hoopla: Which Is Better for Free Audiobooks? | Audiobooks.org" description="Libby and Hoopla both lend audiobooks free with a library card. How they differ for listeners, tips for getting more out of each, why libraries pay so differently for them, and what to do if your library changes apps.">
   <div class="hero" style="background:#e9f5ec">
     <div class="kicker" style="color:#166534">Free listening · Updated Jan 2, 2027</div>
-    <h1>Libby vs Hoopla: both free to you, very different bills for your library.</h1>
-    <p>Libby and Hoopla are the two big apps that lend audiobooks free with a library card. To you, the difference looks simple: Libby has waiting lists, Hoopla usually doesn't. Behind that is a difference in who pays and how, and it decides whether your library can keep offering each one.</p>
-    <p>The short version: keep Libby, because nearly every library has it and it isn't going anywhere. Use Hoopla while your library still has it, but expect fewer borrows, tighter caps, or an end date. A lot of libraries ended Hoopla at the close of 2026, and more are following.</p>
+    <h1>Libby vs Hoopla: which is better for free audiobooks?</h1>
+    <p>Both let you borrow audiobooks free with a participating library card. If your library offers both, install both.</p>
+    <p>Libby often has waiting lists for popular audiobooks. Hoopla's Instant collection lets you start listening immediately, though your library limits how many titles you can borrow each month. The collections differ too: a book with a three-month wait on Libby may be on Hoopla now, and plenty of books are only on Libby.</p>
+    <p>Behind those differences is a surprisingly complicated business. Libraries either pay substantial licensing fees for each copy or pay every time someone borrows. Both approaches have advantages, and both can get expensive. In 2026 a number of libraries dropped Hoopla or cut borrowing limits because of cost, while others moved more of their collection onto it.</p>
+    <p style="margin-top:12px"><a href="https://libbyapp.com" style="font-weight:800;color:#166534">Get Libby →</a> &nbsp; <a href="https://www.hoopladigital.com" style="font-weight:800;color:#166534">Get Hoopla →</a></p>
   </div>
 
   <div class="main">
@@ -34,66 +37,80 @@ const rows = [
           <tr><th></th><th>Libby</th><th>Hoopla</th></tr>
           {rows.map(([k, a, b]) => (<tr><td><b>{k}</b></td><td>{a}</td><td>{b}</td></tr>))}
         </table>
+        <p style="font-size:12.5px;color:#6b7580;margin:8px 0 0">Limits, loan periods and which apps you get are set by each library, not by the apps.</p>
+      </section>
+
+      <section class="block" id="tips">
+        <div class="blockhead"><h3>Getting more out of both</h3></div>
+        <div class="headline"><div class="date">Tip 1</div><h5>Search both apps before you place a hold</h5><p>The same audiobook may be instant on one and a long wait on the other. Check the narrator and length too: editions differ, and some are abridged.</p></div>
+        <div class="headline"><div class="date">Tip 2</div><h5>Look for Libby's skip-the-line copies</h5><p>Many libraries set aside extra copies of popular titles with no waiting list, marked with a shamrock. Find them under Search, then "skip the line" in Catalog Filters. They can't be renewed and may have shorter loans (<a href="https://help.libbyapp.com/en-us/6172.htm">Libby Help</a>).</p></div>
+        <div class="headline"><div class="date">Tip 3</div><h5>Use Hoopla's Bonus Borrows at the end of the month</h5><p>During the last seven days of each month, a selection of Hoopla titles can be borrowed without using your monthly Instant borrows (<a href="https://theloop.hoopladigital.com/support/articles/basics/what-are-hoopla-bonus-borrows">Hoopla</a>). Hoopla says they are free to your library as well.</p></div>
+        <div class="headline"><div class="date">Tip 4</div><h5>If Hoopla says no, try again after midnight</h5><p>Some libraries give Hoopla a daily budget. You can have borrows left while the library's money for the day has run out. Save the title to your favorites and try again after the daily reset, which is midnight at libraries like Spokane County and Pittsburgh.</p></div>
+        <div class="headline"><div class="date">Tip 5</div><h5>Add every library card you're eligible for</h5><p>Libby lets you add several cards and compare wait times between them. Many states and some big-city libraries offer cards to non-residents or statewide residents, though digital access can differ from in-person borrowing.</p></div>
+        <div class="headline"><div class="date">Tip 6</div><h5>Don't want AI narration? Libby can hide it</h5><p>In Libby, go to Menu, then Content Controls, then AI Contributions, and choose "Human narrators only" under Audio. By default this only applies to deep searches. To apply it everywhere in the app, turn off "Deep search only" under "Where to apply filters" (<a href="https://help.libbyapp.com/en-us/6313.htm">Libby Help</a>). It depends on publishers labeling AI narration, which Libby asks them to do. Hoopla has AI-content settings for libraries, but we couldn't find a control for listeners.</p></div>
+        <div class="headline"><div class="date">If your library drops Hoopla</div><h5>Check the cutoff, and save your lists</h5><p>Cedar Rapids, Salina and Door County all say titles borrowed before the cutoff stay playable until they're due. Check your own library's notice rather than assuming. Door County warned that Hoopla history and favorites may not carry over, so copy anything you want to keep.</p></div>
+        <div class="headline"><div class="date">Other options</div><h5>Palace, cloudLibrary and LibriVox</h5><p>Some libraries are adding other apps. The Palace Project, run by the library nonprofit Lyrasis with the Digital Public Library of America, lends some Audible titles. cloudLibrary is another lending app. For the classics, LibriVox is free forever with no card. More on our <a href="/free-books/">free audiobooks page</a>.</p></div>
       </section>
 
       <section class="block" id="costs">
-        <div class="blockhead"><h3>How the money works</h3></div>
-        <h4 style="margin:0 0 6px">Libby: your library buys copies</h4>
-        <p style={P}>Libby works like a shelf of print books. The library buys a licence for each digital copy, and one licence serves one reader at a time, which is where hold queues come from. Publishers charge libraries far more than they charge you, and many licences expire. Daniel Boone Regional Library in Missouri gives a recent example: Stephen King's <i>Never Flinch</i> cost the library $67.99 for the ebook and $129.99 for the audiobook, and both licences expire after two years. The Wisconsin Public Library Consortium compares a $25 consumer audiobook with a $95 library licence that runs out after 26 loans.</p>
-        <p style={P}>That is expensive, but it is a cost the library can control. The budget buys a set number of copies, and when demand outruns them, readers wait in line instead of the bill going up.</p>
+        <div class="blockhead"><h3>Why the two feel so different: how libraries pay</h3></div>
+        <p style={P}>Both companies sell libraries more than one kind of license. But each app is built around one main model, and that model is what you feel as a listener.</p>
 
-        <h4 style="margin:0 0 6px">Hoopla: your library pays for every borrow</h4>
-        <p style={P}>Hoopla charges the library each time a patron borrows something, whether or not they ever open it. Spokane County Library District puts the range at 99 cents to $3.99 per borrow. There is no queue because nothing is rationed except money. That's lovely for readers and very hard to budget for: the more popular Hoopla gets, the bigger the bill.</p>
-        <p style={P}>The numbers libraries have published make the problem clear:</p>
-        <ul style="font-size:14px;color:#44505c;line-height:1.6;margin:0 0 12px;padding-left:20px">
-          <li><b>Salina, Kansas:</b> $2.42 per Hoopla borrow against 86 cents per Libby loan. It dropped Hoopla on November 30, 2026.</li>
-          <li><b>Baker Free Library, New Hampshire:</b> Hoopla costs rose 103% from 2022 to 2025. It cost almost four times more than Libby a year and about seven times more per checkout. Dropped May 1, 2026.</li>
-          <li><b>Loutit District Library, Michigan:</b> about $80,000 a year, roughly 40% of the collections and programs budget. Dropped after August 31, 2026.</li>
-          <li><b>Pittsburgh and Allegheny County:</b> a January 2026 bill of more than $131,000. A daily spending cap brought in that May was running out by 6:45 a.m. on average, turning away about 60,000 requests a month. New borrows end January 31, 2027.</li>
-          <li><b>Also dropping it:</b> Houston, Westchester County (New York), the ABBE regional system in South Carolina, Door County (Wisconsin) and Cedar Rapids (Iowa), all at the turn of 2027.</li>
+        <h4 style="margin:0 0 6px">Libby: mostly, the library buys copies</h4>
+        <p style={P}>Most of what you borrow in Libby is a license the library bought for one copy. One copy serves one listener at a time, which is where hold queues come from. Publishers charge libraries far more than consumers, and many licenses expire. Stephen King's <i>Never Flinch</i> cost Daniel Boone Regional Library in Missouri $67.99 for the ebook and $129.99 for the audiobook, both expiring after two years (<a href="https://www.dbrl.org/news/a-behind-the-scenes-look-at-library-ebooks">DBRL</a>). The Wisconsin Public Library Consortium gives the example of a $25 consumer audiobook against a $95 library license that runs out after 26 loans (<a href="https://wplc.info/for-patrons/ebookcost/">WPLC</a>).</p>
+
+        <h4 style="margin:0 0 6px">Hoopla: mostly, the library pays per borrow</h4>
+        <p style={P}>Hoopla Instant charges the library each time a patron borrows a title, whether or not they ever open it. Spokane County Library District puts the range at 99 cents to $3.99 a borrow (<a href="https://www.scld.org/a-closer-look-at-hoopla-digital-books-music-movies-tv-the-borrow-limit/">SCLD</a>). Nothing waits in line, so the bill rises with demand. Hoopla also sells <b>Flex</b> licenses (one copy, one listener, with holds, like Libby) and <b>Instant Bundles</b>, a block of borrows at a flat price (<a href="https://library.hoopladigital.com/hoopla-hub/power-to-the-library-hooplas-license-types-help-libraries-tell-their-digital-story/">Hoopla</a>).</p>
+
+        <h4 style="margin:0 0 6px">Which is cheaper? It depends on the book</h4>
+        <p style={P}>Buying copies is not automatically cheaper. Take that $129.99 audiobook license. With 21-day loans, one copy can go out at most about 35 times in two years, so even in constant demand it costs about $3.70 a loan. At a hypothetical $3.99 a borrow, pay-per-use comes out cheaper until about 33 borrows. A copy that sits unused until it expires costs the full $129.99 for nothing.</p>
+        <ul style={LI}>
+          <li>Books in steady, heavy demand tend to favor buying copies.</li>
+          <li>Books with unpredictable or modest demand tend to favor pay-per-use.</li>
+          <li>Sudden surges favor pay-per-use, because everyone can borrow at once.</li>
         </ul>
+        <p style={P}>The real difference is control. A purchased copy has a fixed cost: when demand outruns it, listeners wait and the bill stays the same. With pay-per-use, the bill grows with demand, and the only brakes are borrow limits and budget caps.</p>
 
-        <h4 style="margin:0 0 6px">Hoopla's side</h4>
-        <p style={P}>Hoopla points out that its top US price for an instant borrow, $3.99, hasn't gone up since 2015, and that it has never charged libraries a platform fee. It now sells libraries other ways to buy: <b>Flex</b>, which gives one copy to one reader at a time like Libby, with holds; <b>Instant Bundles</b>, a set number of borrows at a flat cost; and free monthly "Bonus Borrows". When Hoopla launched in 2013, prices ran from 99 cents to $2.99 per borrow. The per-borrow model is what Hoopla is built on: it says it "pioneered the pay-per-use model".</p>
+        <h4 style="margin:0 0 6px">What libraries report</h4>
+        <p style={P}>Libraries that left Hoopla published striking numbers. One caution: these are whole-service figures that mix audiobooks with ebooks, comics, music and video, so they don't prove audiobooks specifically cost more on Hoopla.</p>
+        <ul style={LI}>
+          <li><b>Salina, Kansas:</b> $2.42 per Hoopla borrow against 86 cents per Libby loan through its state consortium. In 2025, Hoopla had 35,531 checkouts and 25,159 refused borrows, while Libby had 139,988 checkouts. Dropped November 30, 2026 (<a href="https://www.ksal.com/library-transitioning-to-sunflower-elibrary/">KSAL</a>).</li>
+          <li><b>Baker Free Library, Bow, New Hampshire:</b> Hoopla costs up 103% from 2022 to 2025. It cost almost four times more than Libby a year, about seven times more per checkout. Dropped May 1, 2026 (<a href="https://bowbakerfreelibrary.org/wp-content/uploads/2026/03/Hoopla-Update.pdf">library notice</a>).</li>
+          <li><b>Loutit District Library, Michigan:</b> about $80,000 a year, roughly 40% of its collections and programs spending. Dropped after August 31, 2026 (<a href="https://www.loutitlibrary.org/2026/06/30/changes-to-hoopla-and-your-digital-library/">library notice</a>).</li>
+          <li><b>Pittsburgh and Allegheny County:</b> a January 2026 bill of more than $131,000. A daily cap added that May ran out by 6:45 a.m. on average, turning away about 60,000 requests a month. New borrows end January 31, 2027 (<a href="https://www.wpxi.com/news/local/allegheny-county-libraries-drop-hoopla-e-book-platform/TWXOXSKYKREWRBVPAFGUSNW5WQ/">WPXI</a>, <a href="https://adigitalboom.com/news/is-hoopla-shutting-down/">Digital Boom</a>).</li>
+          <li><b>Also leaving:</b> Houston, the ABBE regional system in South Carolina, Door County (Wisconsin) and Cedar Rapids (Iowa), all around the turn of 2027. Others kept Hoopla but cut limits: Oak Park, Illinois went from 10 borrows a month to 5 in 2025 (<a href="https://www.oppl.org/news-events/announcements/changes-to-hoopla-borrow-limits/">OPPL</a>).</li>
+        </ul>
+        <p style={P}><b>The other direction:</b> Kansas City, Kansas Public Library moved its whole ebook and audiobook collection to Hoopla, mixing Instant, Flex and bundles. According to a case study Hoopla published on December 15, 2026, Instant now makes up more than 91% of its loans, average hold waits fell 14% to about a week, and its budget goes about 8% further (<a href="https://library.hoopladigital.com/hoopla-hub/all-in-all-in-one-place-how-a-kansas-library-saved-digital-dollars-using-a-single-platform/">Hoopla</a>). Those figures are the company's own. Still, two Kansas libraries came to opposite conclusions, which tells you the answer depends on how a library uses the service.</p>
+        <p style={P}><b>Hoopla's side:</b> it says its top US price for an Instant borrow, $3.99, hasn't gone up since 2015, and that it has never charged a platform fee (<a href="https://adigitalboom.com/news/is-hoopla-shutting-down/">Digital Boom</a>).</p>
       </section>
 
       <section class="block" id="companies">
-        <div class="blockhead"><h3>Who is behind each app</h3></div>
-        <h4 style="margin:0 0 6px">OverDrive (Libby)</h4>
-        <p style={P}>Steve Potash founded OverDrive in Cleveland in 1986, and he still runs it. It grew into the default library ebook supplier: about 90% of North American public libraries use it. Japan's Rakuten bought it for $410 million in 2015. KKR, one of the world's largest private-equity firms, announced its purchase on December 24, 2019 and completed it in June 2020. Libby arrived in 2017, and the older OverDrive app was shut down on May 1, 2023. OverDrive also owns the Kanopy film service and Sora, its app for schools.</p>
-        <p style={P}>Librarians' worries about OverDrive are mostly about concentration, not the app. KKR owned RBmedia, the audiobook publisher behind Recorded Books, from 2018, and bought publisher Simon &amp; Schuster for $1.62 billion in 2023. So one investment firm now owns both a major publisher and the main platform libraries buy that publisher's ebooks through. Both companies say they are run separately. The high licence prices are set by publishers, not by OverDrive.</p>
-
-        <h4 style="margin:0 0 6px">Midwest Tape (Hoopla)</h4>
-        <p style={P}>Midwest Tape began selling DVDs, CDs and audiobooks to libraries from Holland, Ohio, in 1989. Its roots go back to a Toledo video store that sold used VHS tapes to libraries. John Eldred Jr. founded it, and Jeff Jankowski is president and CEO. Hoopla started as a pilot at Columbus Metropolitan Library in 2013. It reached about 2,700 library partners and 6.5 million card holders by 2020.</p>
-        <p style={P}>Hoopla's open catalogue has caused trouble. To have enough to lend instantly, it takes in a huge volume of titles, self-published books included. In 2022 it pulled a number of Holocaust-denial books after a public outcry. In February 2025, 404 Media reported low-quality, apparently AI-generated books in its catalogue, often unlabelled. Librarians said Midwest Tape's answer was that libraries could hide titles themselves if they wanted to.</p>
-      </section>
-
-      <section class="block" id="what-to-do">
-        <div class="blockhead"><h3>What this means for you</h3></div>
-        <div class="headline"><div class="date">Step 1</div><h5>Check what your library actually has</h5><p>Look at your library's "digital" or "eLibrary" page. Whether you get Libby, Hoopla or both, and the borrowing limits, are set library by library, not by the apps.</p></div>
-        <div class="headline"><div class="date">Step 2</div><h5>Make Libby your main app</h5><p>It's the safe bet. Place holds early on books you want, and add any other library cards you're eligible for (some states and big-city libraries issue cards to non-residents) so you can join shorter queues.</p></div>
-        <div class="headline"><div class="date">Step 3</div><h5>Save Hoopla for the books with long Libby queues</h5><p>Every Hoopla borrow costs your library real money, even if you never press play. Spend your monthly borrows on titles you'll actually finish, ideally the ones with months-long waits in Libby.</p></div>
-        <div class="headline"><div class="date">If Hoopla is ending</div><h5>Borrow before the cutoff, and save your lists</h5><p>Titles you've already borrowed stay playable until they're due (audiobooks run 21 days). Door County Library warned that Hoopla history and favourites may not survive, so screenshot or copy anything you want to keep.</p></div>
-        <div class="headline"><div class="date">Other options</div><h5>Palace, cloudLibrary and LibriVox</h5><p>Some libraries are adding other apps instead. The Palace Project is run by the library nonprofit Lyrasis with the Digital Public Library of America and lends some Audible titles. cloudLibrary is another lending app. For the classics, LibriVox is free forever, no card needed. More on our <a href="/free-books/">free audiobooks page</a>.</p></div>
+        <div class="blockhead"><h3>Who's behind each app</h3></div>
+        <p style={P}><b>Libby</b> is made by OverDrive, founded in Cleveland in 1986 by Steve Potash. About 90% of North American public libraries use it. The private-equity firm KKR has owned it since 2020, after Rakuten. Former ViacomCBS executive Marc DeBevoise became CEO in June 2026, and Potash is now chairman (<a href="https://company.overdrive.com/company-profile/executive-team/">OverDrive</a>). Libby launched in 2017 and replaced the old OverDrive app in 2023. KKR also bought publisher Simon &amp; Schuster in 2023, which led librarians to question one firm owning both a major publisher and the main platform libraries buy its books through. Both companies say they are run separately.</p>
+        <p style={P}><b>Hoopla</b> is made by Midwest Tape of Holland, Ohio, which has sold media to libraries since 1989. It started with VHS tapes, and Jeff Jankowski is its president and CEO. Hoopla launched in 2013 with a pilot at Columbus Metropolitan Library. To have enough to lend instantly, it takes in a very large catalog, self-published books included. In February 2025, after 404 Media reported low-quality, apparently AI-generated books in its catalog, Hoopla told libraries it had removed some publishers for "poor-quality AI-generated content" and was revising its collection policy (<a href="https://lunch.publishersmarketplace.com/2025/02/hoopla-removes-summary-titles-ai-generated-content/">Publishers Lunch</a>). Libraries can now also switch on settings that hide AI-generated titles.</p>
       </section>
 
       <section class="block" id="sources">
         <div class="blockhead"><h3>Sources</h3></div>
         <ul style="font-size:13px;color:#55606b;line-height:1.7;margin:0;padding-left:20px">
-          <li><a href="https://www.dbrl.org/news/a-behind-the-scenes-look-at-library-ebooks">Daniel Boone Regional Library: A behind-the-scenes look at library eBooks</a> (Jul 2025)</li>
+          <li><a href="https://help.libbyapp.com/en-us/6172.htm">Libby Help: skip-the-line books</a> and <a href="https://help.libbyapp.com/en-us/6313.htm">content controls</a> (updated Dec 7, 2026)</li>
+          <li><a href="https://theloop.hoopladigital.com/support/articles/basics/what-are-hoopla-bonus-borrows">Hoopla: What are Bonus Borrows?</a>, <a href="https://library.hoopladigital.com/hoopla-hub/power-to-the-library-hooplas-license-types-help-libraries-tell-their-digital-story/">license types</a> (Jun 2026) and <a href="https://library.hoopladigital.com/about/">About Hoopla</a></li>
+          <li><a href="https://library.hoopladigital.com/hoopla-hub/all-in-all-in-one-place-how-a-kansas-library-saved-digital-dollars-using-a-single-platform/">Hoopla: Kansas City, Kansas case study</a> (Dec 15, 2026; vendor-published)</li>
+          <li><a href="https://www.dbrl.org/news/a-behind-the-scenes-look-at-library-ebooks">Daniel Boone Regional Library: a behind-the-scenes look at library eBooks</a> (Jul 2025)</li>
           <li><a href="https://wplc.info/for-patrons/ebookcost/">Wisconsin Public Library Consortium: eBook costs</a></li>
-          <li><a href="https://www.scld.org/a-closer-look-at-hoopla-digital-books-music-movies-tv-the-borrow-limit/">Spokane County Library District: A closer look at hoopla</a> (Feb 2025)</li>
+          <li><a href="https://www.scld.org/a-closer-look-at-hoopla-digital-books-music-movies-tv-the-borrow-limit/">Spokane County Library District: a closer look at hoopla</a> (Feb 2025)</li>
+          <li><a href="https://www.ksal.com/library-transitioning-to-sunflower-elibrary/">KSAL: Salina library transitioning to Sunflower eLibrary</a> (Sep 10, 2026)</li>
+          <li><a href="https://bowbakerfreelibrary.org/wp-content/uploads/2026/03/Hoopla-Update.pdf">Baker Free Library: update on digital services</a> (Mar 23, 2026)</li>
+          <li><a href="https://www.loutitlibrary.org/2026/06/30/changes-to-hoopla-and-your-digital-library/">Loutit District Library: changes to Hoopla</a> (Jun 30, 2026)</li>
+          <li><a href="https://www.wpxi.com/news/local/allegheny-county-libraries-drop-hoopla-e-book-platform/TWXOXSKYKREWRBVPAFGUSNW5WQ/">WPXI: Allegheny County libraries to drop Hoopla</a> (Dec 17, 2026) and <a href="https://carnegielibrary.org/hoopla-access-ending-january-2027/">Carnegie Library of Pittsburgh</a> (Dec 16, 2026)</li>
           <li><a href="https://adigitalboom.com/news/is-hoopla-shutting-down/">Digital Boom: Is Hoopla shutting down? No, but libraries are dropping it</a> (Dec 17, 2026)</li>
-          <li><a href="https://bowbakerfreelibrary.org/wp-content/uploads/2026/03/Hoopla-Update.pdf">Baker Free Library: Update on digital services</a> (Mar 23, 2026)</li>
-          <li><a href="https://www.loutitlibrary.org/2026/06/30/changes-to-hoopla-and-your-digital-library/">Loutit District Library: Changes to Hoopla</a> (Jun 30, 2026)</li>
-          <li><a href="https://carnegielibrary.org/hoopla-access-ending-january-2027/">Carnegie Library of Pittsburgh: Hoopla access ending</a> (Dec 16, 2026) and <a href="https://www.wpxi.com/news/local/allegheny-county-libraries-drop-hoopla-e-book-platform/TWXOXSKYKREWRBVPAFGUSNW5WQ/">WPXI</a> (Dec 17, 2026)</li>
           <li><a href="https://cbs2iowa.com/news/local/cedar-rapids-public-library-to-end-hoopla-in-2027-checkouts-stay-until-due-date">CBS2 Iowa: Cedar Rapids ends Hoopla</a> (Dec 4, 2026) and <a href="https://doorcountypulse.com/library-discontinues-hoopla-in-2027/">Door County Pulse</a> (Nov 25, 2026)</li>
-          <li><a href="https://library.hoopladigital.com/hoopla-hub/power-to-the-library-hooplas-license-types-help-libraries-tell-their-digital-story/">Hoopla: license types</a> (Jun 2026) and <a href="https://library.hoopladigital.com/about/">About Hoopla</a></li>
-          <li><a href="https://www.libraryjournal.com/story/midwest-tape-launches-hoopla-pilot-for-pay-per-circ-streaming-media">Library Journal: Midwest Tape launches Hoopla pilot</a> (2013)</li>
-          <li><a href="https://libraryjournal.com/story/KKR-Acquires-OverDrive">Library Journal: KKR acquires OverDrive</a>, <a href="https://americanlibrariesmagazine.org/blogs/the-scoop/overdrives-new-owners-what-means/">American Libraries: OverDrive's new owners</a> and <a href="https://libraryjournal.com/story/could-kkrs-ownership-of-overdrive-raise-questions-about-simon-schuster-purchase">Library Journal: KKR, OverDrive and Simon &amp; Schuster</a></li>
-          <li><a href="https://en.wikipedia.org/wiki/OverDrive,_Inc.">Wikipedia: OverDrive</a>, <a href="https://en.wikipedia.org/wiki/Hoopla_(digital_media_service)">Hoopla</a> and <a href="https://en.wikipedia.org/wiki/Midwest_Tape">Midwest Tape</a></li>
-          <li><a href="https://www.readersfirst.org/news/2025/2/5/404-media-on-hooplas-ai-generated-content">ReadersFirst: 404 Media on Hoopla's AI-generated content</a> (Feb 5, 2025)</li>
-          <li><a href="https://thepalaceproject.org/why-palace/">The Palace Project: Why Palace</a> and <a href="https://dp.la/news/the-palace-project-launches-audible-content">DPLA: Palace launches Audible content</a> (Jun 2022)</li>
+          <li><a href="https://www.oppl.org/news-events/announcements/changes-to-hoopla-borrow-limits/">Oak Park Public Library: changes to Hoopla borrow limits</a> (Aug 2025)</li>
+          <li><a href="https://company.overdrive.com/company-profile/executive-team/">OverDrive: executive team</a>, <a href="https://libraryjournal.com/story/KKR-Acquires-OverDrive">Library Journal: KKR acquires OverDrive</a> and <a href="https://libraryjournal.com/story/could-kkrs-ownership-of-overdrive-raise-questions-about-simon-schuster-purchase">KKR, OverDrive and Simon &amp; Schuster</a></li>
+          <li><a href="https://www.libraryjournal.com/story/midwest-tape-launches-hoopla-pilot-for-pay-per-circ-streaming-media">Library Journal: Midwest Tape launches Hoopla pilot</a> (2013) and <a href="https://en.wikipedia.org/wiki/Midwest_Tape">Wikipedia: Midwest Tape</a></li>
+          <li><a href="https://lunch.publishersmarketplace.com/2025/02/hoopla-removes-summary-titles-ai-generated-content/">Publishers Lunch: Hoopla removes summary titles, AI-generated content</a> (Feb 20, 2025)</li>
+          <li><a href="https://citizenportal.ai/articles/8492762/new-hampshire/belknap-county/laconia/library-director-will-enable-settings-to-remove-ai-generated-content-from-hoopla">Laconia Public Library on Hoopla's AI-content settings</a> (Mar 26, 2026)</li>
+          <li><a href="https://thepalaceproject.org/why-palace/">The Palace Project: Why Palace</a></li>
         </ul>
       </section>
     </div>
