@@ -6,6 +6,13 @@
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">Out this week &amp; coming soon</span>",
       "items": [
         {
+          "date_label": "Announced Dec 11, 2026 · Out Jan 26, 2027",
+          "date": "2026-12-11",
+          "title_html": "Tom Hiddleston narrates <i>The Neverending Story</i>, out January 26, 2027",
+          "url": "https://parade.com/news/tom-hiddlestons-voice-brings-the-perfect-calm-to-this-2027-audiobook-based-on-a-1979-classic",
+          "summary_html": "Macmillan Audio and Parkum Publishing are releasing Michael Ende's <i>The Neverending Story</i> read in full by Tom Hiddleston, running more than 16 hours. It is due January 26, 2027 on Audible, Spotify and the other usual stores, so Spotify Premium listeners should be able to use their monthly hours on it. (Source: <a href=\"https://parade.com/news/tom-hiddlestons-voice-brings-the-perfect-calm-to-this-2027-audiobook-based-on-a-1979-classic\">Parade</a>.)"
+        },
+        {
           "date_label": "Dec 23, 2026",
           "date": "2026-12-23",
           "title_html": "<i>A Court of Splintered Harmony</i> gets the GraphicAudio full-cast treatment",
@@ -60,6 +67,13 @@
       "title": "Free This Week",
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">Library &amp; public-domain picks</span>",
       "items": [
+        {
+          "date_label": "Jan 1, 2027",
+          "date": "2027-01-01",
+          "title_html": "Several US libraries drop Hoopla as the new year starts, pointing patrons to Libby",
+          "url": "https://cbs2iowa.com/news/local/cedar-rapids-public-library-to-end-hoopla-in-2027-checkouts-stay-until-due-date",
+          "summary_html": "Cedar Rapids Public Library in Iowa ended Hoopla on January 1, 2027, Door County Library in Wisconsin cut access at the end of December 31, and Carnegie Library of Pittsburgh stops new Hoopla loans at 5 p.m. on January 31. The reason is the same each time: Hoopla bills the library per borrow, which Pittsburgh says cost it $131,000 in January 2026 alone. Titles already borrowed stay readable until their due date, and free audiobooks remain available through Libby, where the library buys copies and you may have to wait in a holds queue. Check your own library's digital page before assuming Hoopla still works for you. (Source: <a href=\"https://cbs2iowa.com/news/local/cedar-rapids-public-library-to-end-hoopla-in-2027-checkouts-stay-until-due-date\">CBS2 Iowa</a>, <a href=\"https://doorcountypulse.com/library-discontinues-hoopla-in-2027/\">Door County Pulse</a>, <a href=\"https://carnegielibrary.org/hoopla-access-ending-january-2027/\">Carnegie Library of Pittsburgh</a>.)"
+        },
         {
           "date_label": "Dec 21, 2026",
           "date": "2026-12-21",
@@ -182,6 +196,13 @@
       "title": "Platforms & Apps",
       "aside_html": "<span style=\"font-size:13px;font-weight:800;color:#a96f0d;white-space:nowrap\">What changed for listeners</span>",
       "items": [
+        {
+          "date_label": "Jan 1, 2027",
+          "date": "2027-01-01",
+          "title_html": "Older indie audiobooks not re-enrolled in Audible's new royalty model come off sale from January 1",
+          "url": "https://cordcuttersnews.com/thousands-of-indie-audiobooks-could-disappear-from-audible-after-december-31/",
+          "summary_html": "Audible retired its legacy royalty system for self-published titles on December 31, 2026, and older titles whose rights holders did not opt into the new terms are pulled from sale starting January 1, 2027. For listeners, books you already own stay in your library, but some indie titles may vanish from the store or your wishlist, and withdrawn titles cannot be reinstated before February 1, 2027. Authors get higher headline royalties (50% exclusive, 30% non-exclusive) in exchange for a pooled payment on membership listening. (Source: <a href=\"https://cordcuttersnews.com/thousands-of-indie-audiobooks-could-disappear-from-audible-after-december-31/\">Cord Cutters News</a>.)"
+        },
         {
           "date_label": "Dec 10, 2026",
           "date": "2026-12-10",
