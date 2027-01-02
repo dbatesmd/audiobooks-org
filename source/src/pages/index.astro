@@ -106,6 +106,16 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
             form.addEventListener('submit', function (ev) {
               if (!loaded) { ev.preventDefault(); ev.stopImmediatePropagation(); load().then(function () { form.dispatchEvent(new Event('submit', { cancelable: true })); }); }
             }, true);
+            function findLinks(q) {
+              var e = encodeURIComponent(q);
+              var links = [
+                ['Libby / library', 'https://www.overdrive.com/search?q=' + e],
+                ['Audible', 'https://www.amazon.com/s?k=' + e + '&i=audible&tag=audiobooksorg'],
+                ['Chirp', 'https://www.chirpbooks.com/search?q=' + e],
+                ['Libro.fm', 'https://www.awin1.com/cread.php?awinmid=25361&awinaffid=2918815&clickref=search-miss&ued=' + encodeURIComponent('https://libro.fm/search?q=' + q)]
+              ];
+              return links.map(function (l) { return '<a href="' + l[1] + '" rel="sponsored nofollow noopener">' + l[0] + '</a>'; }).join(' · ');
+            }
             function normalise(s) {
               return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(audiobook|audio book)\b/g, '').replace(/\s+/g, ' ').trim();
             }
@@ -147,7 +157,7 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
               if (slug) { logQuery(raw, slug); window.location.href = '/price-check/' + slug + '/'; return; }
               miss.style.display = '';
               miss.innerHTML = 'We haven\u2019t checked <b></b> yet — it\u2019s now in our checking queue (most titles are checked within 1\u20132 days). Meanwhile, find it now: ' +
-                ['Libby', 'Audible', 'Chirp', 'Libro.fm'].map(function (s) { return '<a href="#" rel="nofollow">' + s + '</a>'; }).join(' · ');
+                findLinks(raw);
               miss.querySelector('b').textContent = raw;
               logQuery(raw, null);
             });
@@ -157,8 +167,8 @@ const covers = ['#35507a', '#7a4a2b', '#3f6150', '#5b4a7a', '#7a2b3f', '#2b5b7a'
           <tr><th>Way to get it</th><th>Cost</th><th>Wait / Keep?</th></tr>
           <tr class="best"><td><b>Libby / library</b></td><td>Free</td><td>Hold queue · borrow, don't keep</td></tr>
           <tr><td><b>Chirp deal</b> (when on offer)</td><td>Deal price, dated</td><td>No wait · yours to keep</td></tr>
-          <tr><td><b>Audible</b></td><td>1 credit / check price</td><td>No wait · yours to keep</td></tr>
-          <tr><td><b>Libro.fm</b></td><td>Credit / cash, dated</td><td>No wait · yours, supports a bookstore</td></tr>
+          <tr><td><b><a href="https://www.amazon.com/hz/audible/mlp?tag=audiobooksorg" rel="sponsored nofollow noopener">Audible</a></b></td><td>1 credit / check price</td><td>No wait · yours to keep</td></tr>
+          <tr><td><b><a href="https://www.awin1.com/cread.php?awinmid=25361&awinaffid=2918815&clickref=home-table&ued=https%3A%2F%2Flibro.fm%2F" rel="sponsored nofollow noopener">Libro.fm</a></b></td><td>Credit / cash, dated</td><td>No wait · yours, supports a bookstore</td></tr>
           <tr><td><b>Spotify Premium</b></td><td>Included hours (15 hrs/mo) if in the catalogue</td><td>Stream while subscribed · hours expire monthly</td></tr>
           <tr><td><b>In an Unlimited catalogue?</b></td><td>Included / not included</td><td>Stream while subscribed</td></tr>
         </table>

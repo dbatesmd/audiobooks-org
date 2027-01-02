@@ -1,5 +1,6 @@
 ---
 import { activeDeals, fmtDate } from '../lib/deals.js';
+import { affiliateize } from '../lib/aff.js';
 const { limit = 0, detail = false } = Astro.props;
 const all = activeDeals();
 const deals = limit ? all.slice(0, limit) : all;
@@ -14,7 +15,7 @@ const deals = limit ? all.slice(0, limit) : all;
           <span class="deal-store">{d.store}</span>
           <span class="deal-when">{d.ends ? `Ends ${fmtDate(d.ends)}` : 'Ongoing'} · checked {fmtDate(d.checked_date)}</span>
         </div>
-        <h5><a href={d.url} rel="sponsored noopener" target="_blank">{d.headline}</a></h5>
+        <h5><a href={affiliateize(d.url, `deal-${d.id}`)} rel="sponsored noopener" target="_blank">{d.headline}</a></h5>
         <div class="deal-price"><b>{d.price}</b>{d.was && <s>{d.was}</s>}</div>
         {detail && <p>{d.detail}</p>}
         {detail && d.who && <p class="deal-who">Who qualifies: {d.who}</p>}

@@ -56,6 +56,16 @@
             }
             input.addEventListener('focus', load, { once: true });
             (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(load);
+            function findLinks(q) {
+              var e = encodeURIComponent(q);
+              var links = [
+                ['Libby / library', 'https://www.overdrive.com/search?q=' + e],
+                ['Audible', 'https://www.amazon.com/s?k=' + e + '&i=audible&tag=audiobooksorg'],
+                ['Chirp', 'https://www.chirpbooks.com/search?q=' + e],
+                ['Libro.fm', 'https://www.awin1.com/cread.php?awinmid=25361&awinaffid=2918815&clickref=search-miss&ued=' + encodeURIComponent('https://libro.fm/search?q=' + q)]
+              ];
+              return links.map(function (l) { return '<a href="' + l[1] + '" rel="sponsored nofollow noopener">' + l[0] + '</a>'; }).join(' · ');
+            }
             function normalise(s) {
               return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(audiobook|audio book)\b/g, '').replace(/\s+/g, ' ').trim();
             }
@@ -100,7 +110,7 @@
               if (slug) { logQuery(raw, slug); window.location.href = '/price-check/' + slug + '/'; return; }
               logQuery(raw, null);
               miss.style.display = '';
-              miss.innerHTML = 'We haven\u2019t checked <b></b> yet — it\u2019s now in our checking queue (most titles are checked within 1\u20132 days).';
+              miss.innerHTML = 'We haven\u2019t checked <b></b> yet — it\u2019s now in our checking queue (most titles are checked within 1\u20132 days). Meanwhile, find it now: ' + findLinks(raw);
               miss.querySelector('b').textContent = raw;
             }
             btn.addEventListener('click', go);
